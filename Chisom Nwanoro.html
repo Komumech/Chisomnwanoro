@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chisom Nwanoro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r" cx="50" cy="50" r="34" pathLength="1"/><circle class="d" cx="50" cy="50" r="14"/></svg></div>
+<div id="cur" aria-hidden="true"><span>Open</span></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a class="mono" href="#top" data-go="top" aria-label="Chisom Nwanoro, back to top">CN</a>
+  <div class="pills">
+    <a class="pill dark" href="#hello" data-go="hello">Say hello <i></i></a>
+    <button class="pill" id="menuBtn" aria-haspopup="dialog" aria-controls="menu">Menu <span class="dots"><b></b><b></b></span></button>
+  </div>
+</header>
+
+<main>
+<div class="top" id="top">
+<svg class="trail" id="trail" aria-hidden="true"><path id="t1" pathLength="1" stroke="#e6c45f"/><path id="t2" pathLength="1" stroke="#b9a3ea"/></svg>
+<section class="hero">
+  <div class="portrait" id="portrait"></div>
+  <div class="pad">
+    <h1><span class="hl"><span>Chisom</span></span><span class="hl l2"><span>Nwanoro</span></span></h1>
+    <div class="meta">
+      <p class="role">Author &nbsp;·&nbsp; Host<span>Stories about healing, growth &amp; purpose</span></p>
+      <a class="down" href="#about" data-go="about" aria-label="Scroll to content"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="who pad" id="about">
+  <h2 class="big rv"><span class="ln"><span>The</span></span><span class="ln"><span><em>Catalyst</em></span></span></h2>
+  <dl class="rows">
+    <div class="row rv"><dt>Who I am</dt><dd>I’m Chisom Nwanoro — an author and host drawn to the stories that help us feel seen, find meaning and imagine what comes next. Through writing and honest conversation, I make room for the tender, complicated parts of being human, and for the possibility of beginning again.</dd></div>
+    <div class="row rv" id="vision"><dt>Vision</dt><dd>I believe our hardest seasons can become part of a larger story: not the whole of who we are, but ground from which new understanding, courage and purpose can grow. My vision is for people to feel less alone in their becoming, and more able to meet their lives with compassion, hope and intention.</dd></div>
+    <div class="row rv" id="mission"><dt>Mission</dt><dd>My mission is to create thoughtful stories, conversations and shared experiences that invite reflection and make growth feel possible. I bring together honesty, empathy and practical encouragement — offering room to pause, reconnect with what matters, and take the next step at your own pace.</dd></div>
+  </dl>
+</section>
+</div>
+
+<section class="works pad" id="works" aria-label="Selected work">
+  <header class="section-heading rv">
+    <span class="tag">Selected work</span>
+    <h2>Ideas made<br>to stay with you.</h2>
+    <p>Books, conversations and projects shaped by curiosity, care and the courage to begin again.</p>
+  </header>
+  <div id="workItems"></div>
+</section>
+
+<section class="gallery pad" id="gallery" aria-labelledby="galleryTitle">
+  <header class="gallery-heading rv">
+    <span class="tag">A closer look</span>
+    <h2 id="galleryTitle">Moments in<br><em>motion.</em></h2>
+    <p>Video, conversations and images — a growing collection of moments, ideas and work in progress.</p>
+  </header>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+</main>
+
+<footer class="foot pad" id="hello">
+  <svg class="fa" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M1500 -40 A 620 620 0 0 0 1000 560" stroke="#e6c45f" stroke-width="80" opacity=".24"/>
+    <path d="M-100 900 A 520 520 0 0 1 380 340" stroke="#9d86e0" stroke-width="60" opacity=".22"/>
+  </svg>
+  <a class="say" href="https://ng.linkedin.com/in/chisom-nwanoro-a816891b3" target="_blank" rel="noopener">Say hello<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="fl">
+    <a href="https://ng.linkedin.com/in/chisom-nwanoro-a816891b3" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.youtube.com/results?search_query=Let%27s+Talk+with+Chisom" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/p/Df6p9uFm_FO/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<aside id="panel" role="dialog" aria-modal="true" aria-label="Work detail">
+  <div class="p-close"><button class="pill" id="pClose">Close <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="p-wrap">
+    <div class="p-art p-in" id="pArt" style="--d:0"></div>
+    <div class="p-info">
+      <span class="tag p-in" id="pTag" style="--d:1"></span>
+      <h2 class="p-in" id="pTitle" style="--d:2"></h2>
+      <p class="full p-in" id="pFull" style="--d:3"></p>
+      <p class="what p-in" id="pWhat" style="--d:4"></p>
+      <div class="acts p-in" id="pActs" style="--d:5"></div>
+    </div>
+  </div>
+  <div class="p-bar">
+    <div class="l"><button class="round" id="pPrev" aria-label="Previous work"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button></div>
+    <button class="nextb" id="pNext"><b id="pNextT" style="font-weight:600"></b><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
+  </div>
+</aside>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <svg class="ma" viewBox="0 0 800 800" aria-hidden="true"><path d="M60 740A640 640 0 0 1 700 100" stroke="#e6c45f" stroke-width="90" opacity=".38"/><path d="M280 740A420 420 0 0 1 700 320" stroke="#9d86e0" stroke-width="64" opacity=".34"/></svg>
+  <div class="p-close"><button class="pill" id="mClose">Close <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="m-wrap"><nav class="m-list" id="mList"></nav></div>
+</div>
+
+<aside class="gallery-viewer" id="galleryViewer" role="dialog" aria-modal="true" aria-labelledby="galleryViewerTitle" aria-hidden="true">
+  <div class="gallery-viewer-bar">
+    <span id="galleryViewerTitle"></span>
+    <button class="pill" id="galleryViewerClose" type="button">Close <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="gallery-viewer-content" id="galleryViewerContent"></div>
+</aside>
+
+</body></html>
