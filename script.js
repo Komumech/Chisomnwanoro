@@ -262,7 +262,7 @@ function loop(){
     if(o.c)o.c.style.transform=`translate3d(0,${(o.v*.55).toFixed(2)}px,0)`});
   trailStep();
   requestAnimationFrame(loop)}
-if(!reduce)requestAnimationFrame(loop);else{trailStep();addEventListener('scroll',trailStep,{passive:true})}
-
+// Decorative trail and work-card parallax were removed from the cleaner layout.
+// Keeping the page on reveal and scroll-progress effects avoids a long-running animation loop.
 if(location.hash)setTimeout(fromHash,reduce?0:2400);
 })();

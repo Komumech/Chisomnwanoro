@@ -263,7 +263,7 @@ a.chip:hover{background:var(--ink);color:var(--bg)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 
-/* ---------- softer, roomier presentation ---------- */
+/* ---------- cleaner, bolder presentation ---------- */
 :root{
   --bg:#fcfbf9;
   --ink:#1b1230;
@@ -274,11 +274,35 @@ a.chip:hover{background:var(--ink);color:var(--bg)}
   --sage:#5f7a4e;
   --mute:#756d7c;
   --line:rgba(27,18,48,.16);
+  --hero-image:url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85");
   --g:max(20px,5vw);
   --gap:clamp(12px,1.8vw,28px);
 }
 body{background:var(--bg)}
 svg path{stroke-linecap:round;stroke-linejoin:round}
+
+/* The hero uses the dark, oversized typography and large directional cue of the original footer. */
+.top{background:var(--ink);color:var(--bg)}
+.trail{display:none}
+.hero{min-height:min(820px,92vh);display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;padding-bottom:clamp(24px,3vw,48px)}
+.hero>.pad{width:100%}
+.portrait{display:none}
+h1{max-width:11em;font-size:clamp(80px,12.5vw,205px);line-height:.82;letter-spacing:-.055em}
+.hl.l2{margin-left:clamp(24px,9vw,150px)}
+.meta{margin-top:clamp(20px,3vw,40px);align-items:center}
+.role{font-size:clamp(16px,1.35vw,20px);font-family:var(--sans)}
+.role span{color:rgba(242,239,251,.68)}
+.down{width:clamp(88px,8vw,124px);height:clamp(88px,8vw,124px);flex:0 0 auto;border:0;background:var(--lav);color:var(--ink);box-shadow:0 0 0 1px rgba(242,239,251,.24)}
+.down svg{width:38%;height:38%;stroke-width:1.6}
+.down:hover{background:var(--org);color:var(--ink);transform:translateY(8px)}
+.nav .mono{background:rgba(242,239,251,.12);color:var(--bg)}
+.nav .pill:not(.dark){background:rgba(242,239,251,.12);color:var(--bg)}
+.nav .pill.dark{background:var(--lav);color:var(--ink)}
+.who{background:#f0ebf8;color:var(--ink);isolation:isolate}
+.who::before{content:"";position:absolute;z-index:-1;left:-18vw;top:3vw;width:48vw;aspect-ratio:1;border:clamp(34px,5vw,76px) solid rgba(106,79,196,.22);border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;pointer-events:none}
+.big em{color:var(--vio)}
+.works{background:var(--bg)}
+.gallery{background:#edf0e9}
 .trail #t1{stroke-opacity:.95}
 .trail #t2{stroke-opacity:.88}
 .row::before,.t::after,.say::after,.m-list button::after{border-radius:999px}
@@ -286,7 +310,7 @@ svg path{stroke-linecap:round;stroke-linejoin:round}
 .rows{margin-left:clamp(0px,34vw,520px)}
 .row{gap:clamp(16px,2.4vw,36px);padding-top:26px}
 .row dd{max-width:22em;line-height:1.28}
-.hero{padding-bottom:clamp(50px,8vw,120px)}
+.hero{padding-bottom:clamp(24px,3vw,48px)}
 .works{padding-top:clamp(60px,10vw,150px)}
 .section-heading,.gallery-heading{max-width:760px;margin:0 0 clamp(56px,8vw,120px) auto}
 .section-heading h2,.gallery-heading h2{margin:0;font-size:clamp(48px,8vw,112px);font-weight:600;line-height:.92;letter-spacing:-.06em}
@@ -344,7 +368,8 @@ svg path{stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:900px){
   .section-heading,.gallery-heading{margin-left:0;margin-right:0}
-  .gallery-card,.gallery-card:nth-child(4n){grid-column:span 6}
+  .hero{min-height:100svh;min-height:100dvh;padding-top:max(90px,calc(env(safe-area-inset-top,0px) + 82px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(180deg,rgba(27,18,48,.28) 0%,rgba(27,18,48,.48) 42%,rgba(27,18,48,.94) 100%),var(--hero-image);background-position:center 38%;background-size:cover;}
   .gallery-card:nth-child(3n+2){transform:none}
   .gallery-card:nth-child(even){transform:translateY(28px)}
   .row dd{max-width:27em}
@@ -360,14 +385,19 @@ svg path{stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:700px){
   :root{--g:20px;--gap:12px}
+  .hero{min-height:100svh;min-height:100dvh;padding-top:88px;padding-bottom:28px}
+  h1{font-size:clamp(58px,16vw,82px);line-height:.86}
+  .hl.l2{margin-left:18px}
+  .down{width:68px;height:68px}
+  .who::before{left:-24vw;top:8vw;width:58vw;border-width:24px}
   .nav{padding-top:max(12px,env(safe-area-inset-top,0px))}
-  .nav .pill{height:44px;padding:0 15px;font-size:12px}
+  .nav .pill{height:44px;padding:0 15px;font-size:12px;white-space:nowrap}
   .mono{width:44px;height:44px}
   .pills{gap:7px}
   .hero{padding-top:clamp(76px,20vw,94px);padding-bottom:42px}
   .portrait{top:clamp(78px,21vw,100px);right:max(var(--g),env(safe-area-inset-right,0px));width:min(39vw,178px);margin:0;aspect-ratio:3/4}
   .hero>.pad{margin-top:0}
-  h1{font-size:clamp(50px,13.4vw,86px);line-height:.9}
+  h1{font-size:clamp(58px,15vw,80px);line-height:.9}
   .hl.l2{margin-left:calc(6vw - .04em)}
   .meta{gap:12px;margin-top:24px}
   .role{font-size:15px}
@@ -417,8 +447,8 @@ svg path{stroke-linecap:round;stroke-linejoin:round}
   .nav .pill{padding:0 12px;font-size:11px}
   .nav .mono{width:42px;height:42px}
   .pills{gap:5px}
-  h1{font-size:clamp(47px,13.1vw,53px)}
-  .hero{padding-top:72px}
+  h1{font-size:clamp(52px,15vw,62px)}
+  .hero{padding-top:max(82px,calc(env(safe-area-inset-top,0px) + 76px))}
   .portrait{top:76px;width:min(38vw,132px)}
   .role span{max-width:235px}
   .t{font-size:var(--ts,42px)}
