@@ -25,18 +25,18 @@ const CONFIG={ portrait:'' };
 const W=[
  {id:'3p',  cls:'a', tag:'Series', title:'3P', line:'Pieces, Peace & Purpose', full:'Pieces, Peace & Purpose', psub:'Pieces, Peace & Purpose', what:'Eight weeks on healing, compassion and finding purpose.', chips:['8 weeks','Series'], art:'three', w:900,h:660, rad:'20px', bg:'#f6d9bf', links:[]},
  {id:'lets-talk', cls:'b', tag:'Show', title:'Let’s Talk', line:'with Chisom', full:'Let’s Talk with Chisom', psub:'with Chisom', what:'Honest conversations on resilience, becoming and intentional living.', chips:['YouTube','Show'], art:'talk', play:true, w:700,h:700, rad:'28px', bg:'#d9cdf6', links:[['Watch','https://www.youtube.com/results?search_query=Let%27s+Talk+with+Chisom']]},
- {id:'six-plus-one', cls:'c', tag:'Book', title:'Six Plus One', line:'Lessons From the Eyes of the Storm', full:'Lessons From the Eyes of the Storm', psub:'Lessons From the Eyes of the Storm', what:'Turning life’s hardest seasons into ground to grow from.', chips:['Book'], art:'six', w:600,h:900, rad:'20px', bg:'#f6d9bf', links:[]},
- {id:'beauty-beyond-bruises', cls:'d', tag:'Book', title:'Beauty Beyond Bruises', line:'Reflection, hope, healing.', full:'Reflection, hope, healing.', what:'A story about finding hope, making space for healing and seeing beauty beyond what has been endured.', chips:['Book','Announced'], art:'bbb', w:600,h:900, rad:'20px', bg:'#d9cdf6', links:[['See the announcement','https://www.instagram.com/p/Df6p9uFm_FO/']]},
- {id:'recalibration', cls:'e', tag:'Project', title:'Project Recalibration', line:'Realign, then move.', full:'Realign, then move.', what:'Resetting direction after a hard season.', chips:['Project'], art:'dial', w:700,h:700, rad:'50%', bg:'#f6c39c', links:[]},
+ {id:'six-plus-one', cls:'c', tag:'Book', title:'Six Plus One', line:'Lessons From the Eyes of the Storm', full:'Lessons From the Eyes of the Storm', psub:'Lessons From the Eyes of the Storm', what:'Turning life’s hardest seasons into ground to grow from.', chips:['Book'], img:'six-plusone.jpg', art:'six', w:829,h:1280, rad:'20px', bg:'#f6d9bf', links:[]},
+ {id:'beauty-beyond-bruises', cls:'d', tag:'Book', title:'Beauty Beyond Bruises', line:'Reflection, hope, healing.', full:'Reflection, hope, healing.', what:'A story about finding hope, making space for healing and seeing beauty beyond what has been endured.', chips:['Book','Announced'], img:'beauty-beyond-bruises.jpg', art:'bbb', w:640,h:640, rad:'20px', bg:'#d9cdf6', links:[['See the announcement','https://www.instagram.com/p/Df6p9uFm_FO/']]},
+ {id:'resilience', cls:'e', tag:'Project', title:'Project Resilience', line:'Restore. Rebuild. Rise.', full:'Restore. Rebuild. Rise.', what:'Building strength, steadiness and hope through life’s hardest seasons.', chips:['Project'], img:'prj-resilience.jpg', art:'dial', w:640,h:640, rad:'50%', bg:'#f6c39c', links:[]},
  {id:'faculty', cls:'f', tag:'Faculty', title:'3Ps Faculty', line:'The voices behind 3P.', full:'The voices behind 3P.', what:'The people who teach 3P.', chips:['Faculty'], art:'faculty', w:1000,h:520, rad:'20px', bg:'#b9a3ea', links:[]}
 ];
 const SECTIONS=[['Who I am','about'],['Vision','vision'],['Mission','mission'],['Selected work','works'],['Gallery','gallery']];
 // Set image/video paths or a YouTube ID here to replace the gallery placeholders.
 const GALLERY=[
- {type:'youtube',title:'Let’s Talk with Chisom',description:'Watch conversations on resilience and intentional living.',cover:'',youtubeId:'',link:'https://www.youtube.com/results?search_query=Let%27s+Talk+with+Chisom',bg:'#d9cdf6'},
- {type:'video',title:'A moment to pause',description:'Short reflections and moments from the work.',cover:'',src:'',bg:'#f6c39c'},
- {type:'image',title:'On the page',description:'A closer look at the ideas and stories behind the books.',src:'',bg:'#b9a3ea'},
- {type:'image',title:'In conversation',description:'A still from a story, a gathering or a day of making.',src:'',bg:'#f2effb'}
+ {type:'youtube',title:'The Burden Behind The Book',description:'Six Plus One Lessons: From the Eye of the Storm.',cover:'https://i.ytimg.com/vi/W_cgmNWKLMY/hqdefault.jpg',youtubeId:'W_cgmNWKLMY',link:'https://youtu.be/W_cgmNWKLMY',bg:'#d9cdf6'},
+ {type:'image',title:'Six Plus One',description:'The story behind the book and the lessons within it.',cover:'image2.jpg',src:'image2.jpg',link:'https://youtu.be/Tt8kVzZHPfg',bg:'#f6c39c'},
+ {type:'image',title:'Let’s Talk',description:'Honest conversation on becoming, healing and purpose.',cover:'image1.jpg',src:'image1.jpg',link:'https://youtu.be/W_cgmNWKLMY',bg:'#b9a3ea'},
+ {type:'image',title:'Beyond the Conversation',description:'A closer look at the ideas shaping the work.',cover:'image3.jpg',src:'image3.jpg',link:'https://youtu.be/oF6aefoUcgk',bg:'#f2effb'}
 ];
 
 /* ===== Art plates (drawn in code so they stay crisp at any size) ===== */
@@ -73,7 +73,7 @@ const ART={
  talk(){return `<div class="talk-cover" aria-hidden="true"></div>`},
  dial(){const id=++U;let tk='';for(let a=135,i=0;a<=405.1;a+=10.5,i++){const m=i%4===0,p=P(350,350,m?236:244,a),q=P(350,350,256,a);tk+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#1b1230" stroke-width="${m?4:2.5}"/>`}
   const top=P(350,350,200,270);
-  return `<svg viewBox="0 0 700 700" role="img" aria-label="Project Recalibration artwork"><rect width="700" height="700" fill="#dfe6cf"/>${marble(id,2,.28)}
+  return `<svg viewBox="0 0 700 700" role="img" aria-label="Project Resilience artwork"><rect width="700" height="700" fill="#dfe6cf"/>${marble(id,2,.28)}
   ${tk}<path d="${arc(350,350,200,135,405)}" stroke="#c4cfab" stroke-width="44" fill="none"/><path d="${arc(350,350,200,135,270)}" stroke="#5f7a4e" stroke-width="44" fill="none"/>
   <circle cx="${top[0]}" cy="${top[1]}" r="15" fill="#ee8a1f"/>
   <g class="needle"><path d="M350 350V176" stroke="#1b1230" stroke-width="10" stroke-linecap="round"/></g><circle cx="350" cy="350" r="26" fill="#1b1230"/><circle cx="350" cy="350" r="9" fill="#ee8a1f"/>${grain(id)}</svg>`},
@@ -109,8 +109,92 @@ function boot(){if(booted)return;booted=true;$('#ld').classList.add('go');setTim
 if(reduce){root.classList.add('ready');$('#ld').remove();booted=true}else{setTimeout(boot,2350);setTimeout(()=>{root.classList.add('ready')},5000)}
 
 /* ===== Scroll reveals ===== */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-$$('.item,.row,.rv,.gallery-card').forEach(el=>io.observe(el));
+const revealElements=$$('.item,.row,.rv,.gallery-card');
+let revealFrame=0;
+function updateRepeatingReveals(){
+ revealFrame=0;
+ const vh=innerHeight;
+ revealElements.forEach(el=>{
+  const rect=el.getBoundingClientRect();
+  const visible=rect.top<vh*.88&&rect.bottom>vh*.12;
+  el.classList.toggle('in',visible);
+ });
+}
+window.updateRepeatingReveals=updateRepeatingReveals;
+function queueRepeatingReveals(){
+ if(revealFrame)return;
+ revealFrame=requestAnimationFrame(updateRepeatingReveals);
+}
+addEventListener('scroll',queueRepeatingReveals,{passive:true});
+addEventListener('resize',queueRepeatingReveals,{passive:true});
+updateRepeatingReveals();
+
+/* ===== Scroll chapters ===== */
+const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
+const stagedRows=$$('.row');
+const stagedWorkItems=$$('.item');
+const galleryCards=$$('.gallery-card');
+let stagedFrame=0;
+function updateStagedSections(){
+ stagedFrame=0;
+ if(innerWidth<=900){
+  [...stagedRows,...stagedWorkItems,...galleryCards].forEach(el=>{el.style.opacity='';el.style.transform='';el.style.filter=''});
+  $$('.who>.big,.section-heading,.gallery-heading').forEach(el=>{el.style.opacity='';el.style.transform='';el.style.filter=''});
+  return;
+ }
+ const vh=innerHeight;
+ const catalyst=$('.who>.big');
+ const catalystRect=catalyst.getBoundingClientRect();
+ const catalystP=clamp((vh*.72-catalystRect.top)/(vh*.40));
+ catalyst.style.transform='';
+ catalyst.style.opacity='1';
+ catalyst.style.filter='none';
+ $$('.ln>span',catalyst).forEach((line,index)=>{
+  const enter=clamp((catalystP-index*.14)/.30);
+  line.style.transform=`translate3d(0,${((1-enter)*28).toFixed(1)}px,0)`;
+  line.style.opacity=(.68+.32*enter).toFixed(3);
+ });
+ stagedRows.forEach((el,index)=>{
+  const r=el.getBoundingClientRect();
+  const p=clamp((vh*.74-r.top)/(vh*.22));
+  const direction=index%2===0?-1:1;
+  el.style.opacity=(.72+.28*clamp(p/.32)).toFixed(3);
+  el.style.transform=`translate3d(${(direction*(1-p)*32).toFixed(1)}px,${((1-p)*18).toFixed(1)}px,0) rotate(${(direction*(1-p)*.6).toFixed(2)}deg)`;
+  el.style.filter='none';
+ });
+
+ const worksHeading=$('.works .section-heading');
+ worksHeading.style.opacity='1';
+ worksHeading.style.transform='';
+ worksHeading.style.filter='none';
+ stagedWorkItems.forEach((el,index)=>{
+  const r=el.getBoundingClientRect();
+  const p=clamp((vh*.74-r.top)/(vh*.20)-index*.025);
+  el.style.opacity=(.82+.18*clamp(p/.28)).toFixed(3);
+  el.style.transform=`translate3d(${((index%2===0?-1:1)*(1-p)*52).toFixed(1)}px,${((1-p)*(index%3===0?28:-18)).toFixed(1)}px,0) scale(${(.94+.06*p).toFixed(3)})`;
+  el.style.filter='none';
+ });
+
+ const galleryHeading=$('.gallery .gallery-heading');
+ galleryHeading.style.opacity='1';
+ galleryHeading.style.transform='';
+ galleryHeading.style.filter='none';
+ galleryCards.forEach((el,index)=>{
+  const r=el.getBoundingClientRect();
+  const p=clamp((vh*.74-r.top)/(vh*.18)-index*.02);
+  const direction=index%2===0?-1:1;
+  el.style.opacity=(.78+.22*clamp(p/.26)).toFixed(3);
+  el.style.transform=`translate3d(${(direction*(1-p)*58).toFixed(1)}px,${((1-p)*(index%3===0?-22:22)).toFixed(1)}px,0) rotate(${(direction*(1-p)*1.2).toFixed(2)}deg) scale(${(.90+.10*p).toFixed(3)})`;
+  el.style.filter='none';
+ });
+}
+function queueStagedSections(){
+ if(stagedFrame)return;
+ stagedFrame=requestAnimationFrame(updateStagedSections);
+}
+addEventListener('scroll',queueStagedSections,{passive:true});
+addEventListener('resize',queueStagedSections,{passive:true});
+updateStagedSections();
 
 /* ===== Smooth go-to ===== */
 function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:id==='hello'?'end':'start'})}
@@ -124,6 +208,10 @@ let galleryFocus=null;
 function openGalleryItem(index){
  const item=GALLERY[index];
  if(!item)return;
+ if(item.type==='image'&&item.link){
+  window.open(item.link,'_blank','noopener,noreferrer');
+  return;
+ }
  galleryFocus=document.activeElement;
  galleryViewerTitle.textContent=item.title;
  if(item.type==='youtube'&&item.youtubeId){
