@@ -115,6 +115,8 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
 .hx-line p{font:italic 400 clamp(1.9rem,3vw,3.1rem)/1.1 var(--script)}
 .hx-line h1{color:var(--ink);font:700 clamp(2.3rem,4.1vw,4.35rem)/1.04 var(--serif);margin:10px 0 26px}
 .hx-line h1 span{display:block;color:var(--hot)}
+.hx-reg{display:block;margin-bottom:10px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--ink);opacity:.68}
+.hx-reg strong{font-weight:600;color:var(--hot)}
 .hx-name{position:absolute;left:0;right:0;bottom:20px;text-align:center;pointer-events:none;z-index:2}
 .hx-name b{display:block;font:700 clamp(1.75rem,3.8vw,3.6rem)/1.08 var(--serif)}
 .hx-name span{font-size:clamp(.58rem,.9vw,.8rem);letter-spacing:.36em;text-transform:uppercase;opacity:.82}
@@ -136,6 +138,7 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
   <div class="hx-frame" id="stage" data-look="0">
     <div class="hx-word" id="word" aria-hidden="true">RESILIENCE</div>
     <div class="hx-line">
+      <span class="hx-reg">Implementing partner: <strong>DHCEF</strong> · RC 6942509</span>
       <p>She survived.</p>
       <h1>Now let’s<br>help her <span>thrive.</span></h1>
       <a class="btn solid" href="volunteer.html">Be part of her comeback</a>
@@ -166,7 +169,7 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
 
 
 <style>
-.about{position:relative;overflow:hidden;padding:clamp(114px,11vw,132px) 0 clamp(48px,5.5vw,72px);background:linear-gradient(180deg,#f5e6dc 0%,var(--cream) 100%)}
+.about{position:relative;overflow:hidden;padding:clamp(114px,11vw,132px) 0 clamp(16px,2.5vw,32px);background:linear-gradient(180deg,#f5e6dc 0%,var(--cream) 100%)}
 .water{position:absolute;font:700 clamp(7rem,24vw,21rem)/1 var(--serif);color:rgba(255,255,255,.75);pointer-events:none;user-select:none;white-space:nowrap}
 .about .water{left:-.02em;top:36%}
 .holder{position:relative;width:min(440px,100% - 56px);margin:0 auto}
@@ -212,12 +215,13 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
 
 <style>
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.grief-story{position:relative;height:240svh;background:var(--cream);--p:0}
-.grief-sticky{position:sticky;top:0;min-height:100svh;overflow:clip;display:grid;place-items:center;padding:clamp(40px,6vh,72px) var(--pad)}
+.grief-story{position:relative;height:clamp(680px,125svh,1050px);background:var(--cream);--p:0}
+.grief-sticky{position:sticky;top:clamp(72px,16vh,160px);overflow:clip;display:grid;place-items:center;padding:clamp(24px,3.5vw,44px) var(--pad)}
 .grief-water{top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(4.5rem,19vw,17rem);color:rgba(107,29,140,.038);z-index:0}
 .grief-wrap{position:relative;z-index:1;max-width:860px;width:100%;margin:0 auto;text-align:center}
-.grief-copy{font:600 clamp(1.45rem,3.35vw,2.95rem)/1.46 var(--sans);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 .grief-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.grief-copy{font:600 clamp(1.45rem,3.35vw,2.95rem)/1.46 var(--sans);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.grief-copy+.grief-copy{margin-top:.7em}
 .gs-tok{display:inline;opacity:clamp(.16,calc((var(--p,0) * var(--n,1) - var(--i,0)) * .84 + .16),1);transition:opacity .08s linear}
 .gs-media{display:inline-flex;align-items:center;vertical-align:-.22em;margin:0 .06em;opacity:clamp(.38,calc((var(--p,0) * var(--n,1) - var(--i,0)) * .62 + .38),1);transform:scale(clamp(.88,calc((var(--p,0) * var(--n,1) - var(--i,0)) * .12 + .88),1));transition:opacity .12s linear,transform .2s ease-out}
 .gs-pic{width:1.28em;height:1.28em;border-radius:999px;overflow:hidden;border:2px solid #fff;box-shadow:0 8px 20px -8px rgba(43,26,53,.35);background:var(--blush)}
@@ -248,72 +252,31 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
   <div class="grief-sticky">
     <div class="water grief-water" aria-hidden="true">HEALING</div>
     <div class="grief-wrap">
-      <p class="grief-sr">Grief, loneliness, anxiety and fear can stay long after the tears have dried. A widowed mother needs someone to listen, access to counselling and people who keep showing up.</p>
-      <p class="grief-copy" aria-hidden="true" style="--n:33">
-        <span class="gs-tok" style="--i:0">Grief,</span>
-        <span class="gs-tok" style="--i:1">loneliness,</span>
-        <span class="gs-tok" style="--i:2">anxiety</span>
-        <span class="gs-tok" style="--i:3">and</span>
-        <span class="gs-tok" style="--i:4">fear</span>
-        <span class="gs-tok gs-media gs-icon" style="--i:5">
-          <svg viewBox="0 0 64 64" fill="none">
-            <defs>
-              <radialGradient id="gFlower" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd59e"/><stop offset="55%" stop-color="#ff8a3d"/><stop offset="100%" stop-color="#d94f14"/></radialGradient>
-              <linearGradient id="gPetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3e6"/><stop offset="100%" stop-color="#ffb685"/></linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="28" fill="url(#gFlower)"/>
-            <ellipse cx="26" cy="19" rx="11" ry="6" transform="rotate(-24 26 19)" fill="#fff" opacity=".32"/>
-            <path d="M32 18c3 0 5 4.2 3.2 7.5 3.6-1.2 7.5 1.8 6.4 5.2 3.2 1.8 2.4 6.8-1.3 7.5 1.2 3.6-3.2 6.8-6.4 4.4-1.2 3.6-6.6 3.6-7.8 0-3.2 2.4-7.6-.8-6.4-4.4-3.7-.7-4.5-5.7-1.3-7.5-1.1-3.4 2.8-6.4 6.4-5.2C27 22.2 29 18 32 18Z" fill="url(#gPetal)"/>
-            <circle cx="32" cy="32" r="4.5" fill="#e86a0c"/>
-          </svg>
-        </span>
-        <span class="gs-tok" style="--i:6">can</span>
-        <span class="gs-tok" style="--i:7">stay</span>
-        <span class="gs-tok" style="--i:8">long</span>
-        <span class="gs-tok" style="--i:9">after</span>
-        <span class="gs-tok" style="--i:10">the</span>
-        <span class="gs-tok" style="--i:11">tears</span>
-        <span class="gs-tok" style="--i:12">have</span>
-        <span class="gs-tok" style="--i:13">dried.</span>
-        <span class="gs-tok" style="--i:14">A</span>
-        <span class="gs-tok" style="--i:15">widowed</span>
-        <span class="gs-tok gs-media gs-pic" style="--i:16"><img src="img/hero-mother.jpg" alt="" loading="lazy"></span>
-        <span class="gs-tok" style="--i:17">mother</span>
-        <span class="gs-tok" style="--i:18">needs</span>
-        <span class="gs-tok" style="--i:19">someone</span>
-        <span class="gs-tok" style="--i:20">to</span>
-        <span class="gs-tok" style="--i:21">listen,</span>
-        <span class="gs-tok gs-media gs-icon" style="--i:22">
-          <svg viewBox="0 0 64 64" fill="none">
-            <defs>
-              <radialGradient id="gHeart" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffe08a"/><stop offset="50%" stop-color="#ff942e"/><stop offset="100%" stop-color="#c94608"/></radialGradient>
-            </defs>
-            <path d="M32 54S10 40.5 10 23.5C10 15.8 16 10 23.2 10c4.2 0 7.2 2 8.8 4.8C33.6 12 36.6 10 40.8 10 48 10 54 15.8 54 23.5 54 40.5 32 54 32 54Z" fill="url(#gHeart)"/>
-            <ellipse cx="22" cy="20" rx="6" ry="3.2" transform="rotate(-30 22 20)" fill="#fff" opacity=".5"/>
-          </svg>
-        </span>
-        <span class="gs-tok" style="--i:23">access</span>
-        <span class="gs-tok" style="--i:24">to</span>
-        <span class="gs-tok" style="--i:25">counselling</span>
-        <span class="gs-tok" style="--i:26">and</span>
-        <span class="gs-tok gs-media gs-pair" style="--i:27"><span class="gs-pic"><img src="img/outreach.jpg" alt="" loading="lazy"></span><span class="gs-pic"><img src="img/women6.jpg" alt="" loading="lazy"></span></span>
-        <span class="gs-tok" style="--i:28">people</span>
-        <span class="gs-tok" style="--i:29">who</span>
-        <span class="gs-tok" style="--i:30">keep</span>
-        <span class="gs-tok" style="--i:31">showing</span>
-        <span class="gs-tok" style="--i:32">up.</span>
+      <div class="grief-sr" id="griefSr">Behind every widowed mother is a woman navigating loss while trying to hold her family and her life together. Grief does not simply disappear with time. Loneliness, anxiety, fear of the future and emotional exhaustion can become part of her daily reality.</div>
+      <p class="grief-copy" data-story-variant="0" aria-hidden="true" style="--n:44">
+        <span class="gs-tok" style="--i:0">Behind</span> <span class="gs-tok" style="--i:1">every</span> <span class="gs-tok" style="--i:2">widowed</span> <span class="gs-tok gs-media gs-pic" style="--i:3"><img src="img/hero-mother.jpg" alt="" loading="lazy"></span> <span class="gs-tok" style="--i:4">mother</span> <span class="gs-tok" style="--i:5">is</span> <span class="gs-tok" style="--i:6">a</span> <span class="gs-tok" style="--i:7">woman</span> <span class="gs-tok" style="--i:8">navigating</span> <span class="gs-tok" style="--i:9">loss</span>
+        <span class="gs-tok gs-media gs-icon" style="--i:10"><svg viewBox="0 0 64 64" fill="none"><defs><radialGradient id="gFlower" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd59e"/><stop offset="55%" stop-color="#ff8a3d"/><stop offset="100%" stop-color="#d94f14"/></radialGradient><linearGradient id="gPetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3e6"/><stop offset="100%" stop-color="#ffb685"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#gFlower)"/><ellipse cx="26" cy="19" rx="11" ry="6" transform="rotate(-24 26 19)" fill="#fff" opacity=".32"/><path d="M32 18c3 0 5 4.2 3.2 7.5 3.6-1.2 7.5 1.8 6.4 5.2 3.2 1.8 2.4 6.8-1.3 7.5 1.2 3.6-3.2 6.8-6.4 4.4-1.2 3.6-6.6 3.6-7.8 0-3.2 2.4-7.6-.8-6.4-4.4-3.7-.7-4.5-5.7-1.3-7.5-1.1-3.4 2.8-6.4 6.4-5.2C27 22.2 29 18 32 18Z" fill="url(#gPetal)"/><circle cx="32" cy="32" r="4.5" fill="#e86a0c"/></svg></span>
+        <span class="gs-tok" style="--i:11">while</span> <span class="gs-tok" style="--i:12">trying</span> <span class="gs-tok" style="--i:13">to</span> <span class="gs-tok" style="--i:14">hold</span> <span class="gs-tok" style="--i:15">her</span> <span class="gs-tok" style="--i:16">family</span> <span class="gs-tok" style="--i:17">and</span> <span class="gs-tok" style="--i:18">her</span> <span class="gs-tok" style="--i:19">life</span> <span class="gs-tok" style="--i:20">together.</span>
+        <span class="gs-tok" style="--i:21">Grief</span> <span class="gs-tok" style="--i:22">does</span> <span class="gs-tok" style="--i:23">not</span> <span class="gs-tok" style="--i:24">simply</span> <span class="gs-tok" style="--i:25">disappear</span> <span class="gs-tok" style="--i:26">with</span> <span class="gs-tok" style="--i:27">time.</span> <span class="gs-tok" style="--i:28">Loneliness,</span> <span class="gs-tok" style="--i:29">anxiety,</span> <span class="gs-tok" style="--i:30">fear</span> <span class="gs-tok" style="--i:31">of</span> <span class="gs-tok" style="--i:32">the</span> <span class="gs-tok" style="--i:33">future</span> <span class="gs-tok" style="--i:34">and</span> <span class="gs-tok" style="--i:35">emotional</span> <span class="gs-tok" style="--i:36">exhaustion</span> <span class="gs-tok" style="--i:37">can</span> <span class="gs-tok" style="--i:38">become</span> <span class="gs-tok" style="--i:39">part</span> <span class="gs-tok" style="--i:40">of</span> <span class="gs-tok" style="--i:41">her</span> <span class="gs-tok" style="--i:42">daily</span> <span class="gs-tok" style="--i:43">reality.</span>
+      </p>
+      <p class="grief-copy" data-story-variant="1" aria-hidden="true" hidden style="--n:49">
+        <span class="gs-tok" style="--i:0">Yet</span> <span class="gs-tok" style="--i:1">many</span> <span class="gs-tok" style="--i:2">have</span> <span class="gs-tok" style="--i:3">no</span> <span class="gs-tok" style="--i:4">access</span> <span class="gs-tok" style="--i:5">to</span> <span class="gs-tok" style="--i:6">professional</span> <span class="gs-tok" style="--i:7">counselling,</span> <span class="gs-tok" style="--i:8">safe</span> <span class="gs-tok" style="--i:9">spaces</span> <span class="gs-tok" style="--i:10">to</span> <span class="gs-tok" style="--i:11">express</span> <span class="gs-tok" style="--i:12">their</span> <span class="gs-tok" style="--i:13">pain</span> <span class="gs-tok" style="--i:14">or</span> <span class="gs-tok" style="--i:15">consistent</span> <span class="gs-tok" style="--i:16">emotional</span> <span class="gs-tok" style="--i:17">support.</span>
+        <span class="gs-tok gs-media gs-icon" style="--i:18"><svg viewBox="0 0 64 64" fill="none"><defs><radialGradient id="gHeart" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffe08a"/><stop offset="50%" stop-color="#ff942e"/><stop offset="100%" stop-color="#c94608"/></radialGradient></defs><path d="M32 54S10 40.5 10 23.5C10 15.8 16 10 23.2 10c4.2 0 7.2 2 8.8 4.8C33.6 12 36.6 10 40.8 10 48 10 54 15.8 54 23.5 54 40.5 32 54 32 54Z" fill="url(#gHeart)"/><ellipse cx="22" cy="20" rx="6" ry="3.2" transform="rotate(-30 22 20)" fill="#fff" opacity=".5"/></svg></span>
+        <span class="gs-tok" style="--i:19">The</span> <span class="gs-tok" style="--i:20">need</span> <span class="gs-tok" style="--i:21">is</span> <span class="gs-tok" style="--i:22">not</span> <span class="gs-tok" style="--i:23">just</span> <span class="gs-tok" style="--i:24">to</span> <span class="gs-tok" style="--i:25">help</span> <span class="gs-tok" style="--i:26">widows</span> <span class="gs-tok" style="--i:27">survive</span> <span class="gs-tok" style="--i:28">the</span> <span class="gs-tok" style="--i:29">loss,</span> <span class="gs-tok" style="--i:30">but</span> <span class="gs-tok" style="--i:31">to</span> <span class="gs-tok" style="--i:32">ensure</span> <span class="gs-tok" style="--i:33">they</span> <span class="gs-tok" style="--i:34">have</span> <span class="gs-tok" style="--i:35">the</span> <span class="gs-tok" style="--i:36">support,</span> <span class="gs-tok" style="--i:37">care</span> <span class="gs-tok" style="--i:38">and</span>
+        <span class="gs-tok gs-media gs-pair" style="--i:39"><span class="gs-pic"><img src="img/outreach.jpg" alt="" loading="lazy"></span><span class="gs-pic"><img src="img/women6.jpg" alt="" loading="lazy"></span></span>
+        <span class="gs-tok" style="--i:40">community</span> <span class="gs-tok" style="--i:41">they</span> <span class="gs-tok" style="--i:42">need</span> <span class="gs-tok" style="--i:43">to</span> <span class="gs-tok" style="--i:44">heal</span> <span class="gs-tok" style="--i:45">and</span> <span class="gs-tok" style="--i:46">rebuild</span> <span class="gs-tok" style="--i:47">their</span> <span class="gs-tok" style="--i:48">lives.</span>
       </p>
     </div>
   </div>
 </section>
 
 <style>
-.journey{position:relative;border-top:1px solid rgba(61,15,84,.08);padding-top:clamp(64px,7vw,96px);padding-bottom:clamp(54px,6vw,82px)}
+.journey{position:relative;border-top:1px solid rgba(61,15,84,.08);padding-top:clamp(32px,4vw,52px);padding-bottom:clamp(54px,6vw,82px)}
 .journey .kicker{color:var(--purple)}
 .journey .h{max-width:660px;margin-bottom:clamp(24px,3.5vw,36px)}
 .journey .h h2{margin:12px 0 14px;color:var(--plum)}
 .journey .h p{color:var(--muted)}
-.journey-video{position:relative;width:100%;max-width:960px;margin:0 auto clamp(36px,5vw,56px);aspect-ratio:16/9;border-radius:clamp(16px,2.2vw,24px);overflow:hidden;background:#f7f2ec;box-shadow:0 24px 48px -24px rgba(43,26,53,.4);transition:background .3s ease-out}
+.journey-video{position:relative;width:100%;max-width:none;margin:0 auto clamp(36px,5vw,56px);aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#f7f2ec;box-shadow:0 24px 48px -24px rgba(43,26,53,.4);transition:background .3s ease-out}
 .journey-video.is-playing{background:#140b1a}
 .journey-video video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;opacity:.68;transition:opacity .3s ease-out}
 .journey-video:hover video,.journey-video:focus-within video,.journey-video.is-playing video{opacity:1}
@@ -670,8 +633,8 @@ dialog img{max-width:94vw;max-height:84vh}
 dialog button{display:block;margin:0 0 10px auto;background:#fff;border:0;border-radius:99px;padding:8px 20px;cursor:pointer;font:500 .8rem var(--sans)}
 @keyframes parallaxY{from{translate:0 var(--parallax-from,32px)}to{translate:0 var(--parallax-to,-32px)}}
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;translate:0 20px;transition:opacity .55s cubic-bezier(.22,1,.36,1),translate .55s cubic-bezier(.22,1,.36,1)}
-  .reveal.in{opacity:1;translate:none}
+  html.has-reveal .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .5s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+  html.has-reveal .reveal.in{opacity:1;transform:translate3d(0,0,0)}
 }
 @supports ((animation-timeline:view()) and (animation-range:entry)){
   @media (prefers-reduced-motion:no-preference){
@@ -760,9 +723,23 @@ const turn=i=>{const total=steps.length;step=(i+total)%total;[steps,says].forEac
 $('aprev').onclick=()=>turn(step-1);
 $('anext').onclick=()=>turn(step+1);
 
+// rotate which grief-story paragraph shows on each reload
+const storyVariants=[...document.querySelectorAll('.grief-copy[data-story-variant]')];
+if(storyVariants.length>1){
+  let idx=0;
+  try{
+    const prev=parseInt(localStorage.getItem('pr-story-idx'),10);
+    idx=Number.isNaN(prev)?0:(prev+1)%storyVariants.length;
+    localStorage.setItem('pr-story-idx',String(idx));
+  }catch(e){}
+  storyVariants.forEach((p,k)=>{p.hidden=k!==idx});
+  const sr=$('griefSr');
+  if(sr)sr.textContent=storyVariants[idx].textContent.replace(/\s+/g,' ').trim();
+}
+
 // sticky grief story scroll-opacity fallback (when CSS scroll-driven animations are unsupported)
 const griefStory=$('story');
-if(griefStory&&!calm&&!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')){
+if(griefStory&&!calm){
   let gf=0;
   const updateGrief=()=>{
     gf=0;
@@ -783,16 +760,35 @@ document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{$('big').src=
 $('close').onclick=()=>box.close();
 box.onclick=e=>{if(e.target===box)box.close()};
 
-// scroll reveal
-const reveals=document.querySelectorAll('.reveal');
-if(reveals.length){
-  if(calm||!('IntersectionObserver' in window)){reveals.forEach(el=>el.classList.add('in'))}
-  else{
-    const revObs=new IntersectionObserver(entries=>{
-      entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target)}});
-    },{threshold:.12});
-    reveals.forEach(el=>revObs.observe(el));
-  }
+// scroll reveal (compositor-only, zero-lag)
+const revealTargets=[
+  '.about .holder',
+  '.journey .h','.journey-video','.leaf',
+  '.voice-card',
+  '.moments .m-head','.moments .m-chapter','.moments .pic',
+  '.posters .head','.posters .rail button',
+  '.vol .stack','.vol .req','.vol .seat',
+  '.partners-intro','.partner-roster-head','.partner-list li',
+  '.contact .wrap > *'
+];
+document.querySelectorAll(revealTargets.join(',')).forEach(el=>el.classList.add('reveal'));
+document.querySelectorAll('.leaves,.bento,.visit-pair,.partner-list,.rail').forEach(group=>{
+  [...group.children].forEach((child,idx)=>child.style.setProperty('--d',Math.min(idx*55,165)+'ms'));
+});
+const reveals=[...document.querySelectorAll('.reveal')];
+if(!calm&&'IntersectionObserver' in window&&reveals.length){
+  document.documentElement.classList.add('has-reveal');
+  const revObs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target)}
+    });
+  },{threshold:.04,rootMargin:'0px 0px -32px 0px'});
+  reveals.forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in');
+    else revObs.observe(el);
+  });
+}else{
+  reveals.forEach(el=>el.classList.add('in'));
 }
 
 // contact form
