@@ -192,7 +192,7 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
     <div>
       <div class="stack" role="heading" aria-level="1"><span>Sponsor</span><span>her next</span><span>chapter</span></div>
       <p>She survived. Your gift helps her thrive. Support, donate, or sponsor a woman to receive our book.</p>
-      <div class="row"><a class="btn solid" href="#levels">Choose a level &#8595;</a><button class="btn dark" type="button" id="corpHeroBtn" aria-expanded="false" aria-controls="corporate">Corporate</button><button class="btn" type="button" data-call="a sponsorship">Schedule a call to get started</button></div>
+      <div class="row"><a class="btn solid" href="#levels" id="indHeroBtn">Individual</a><a class="btn dark" href="#corporate" id="corpHeroBtn">Corporate</a><button class="btn" type="button" data-call="a sponsorship">Schedule a call to get started</button></div>
     </div>
     <div class="seat"><img src="img/hero-mother.jpg" alt="A smiling mother in a purple and orange headwrap"><div class="float"><b>#BackHerComeback</b><span>Her next chapter can be different</span></div></div>
   </div>
@@ -200,7 +200,6 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
 <section class="wrap levels" id="levels">
   <h2>Choose your <em class="acc">level</em></h2>
   <p>Sponsor a single workbook, carry one mother through a full year, or rally a group—every link opens securely on Paystack.</p>
-  <div style="margin-top:20px"><button class="btn dark" type="button" id="corpLevelsBtn" aria-expanded="false" aria-controls="corporate">Corporate partnerships &#8594;</button></div>
   <div class="cards">
     <article class="level">
       <span class="level-tag">Workbook &amp; entry</span>
@@ -208,7 +207,6 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
       <p class="level-desc">Provides one widowed mother with the Six Plus One reflection and evaluation workbook and secures her spot in the room.</p>
       <div class="level-actions">
         <a class="btn solid" href="https://paystack.shop/pay/54swdmmfyh" target="_blank" rel="noopener">Pass the Page &#8594;</a>
-        <button class="link" type="button" data-call="Pass the Page">Schedule a call</button>
       </div>
     </article>
     <article class="level featured">
@@ -217,7 +215,6 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
       <p class="level-desc">Carries one widowed mother through the full 12-month journey across Asaba or Lagos—from grief circles and childcare support to economic independence.</p>
       <div class="level-actions">
         <a class="btn solid" href="https://paystack.shop/pay/hp69prk5yl" target="_blank" rel="noopener">Sponsor One Woman &#8594;</a>
-        <button class="link" type="button" data-call="One Woman. One Year.">Schedule a call</button>
       </div>
     </article>
     <article class="level">
@@ -226,7 +223,6 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
       <p class="level-desc">Enables friends, families, alumni, or colleagues to pool funds together to cover learning and workbook materials for 100 widowed mothers at once.</p>
       <div class="level-actions">
         <a class="btn solid" href="https://paystack.shop/pay/zv182hj4a3" target="_blank" rel="noopener">Sponsor Rally 100 &#8594;</a>
-        <button class="link" type="button" data-call="Rally 100 – Group Workbook Challenge">Schedule a call</button>
       </div>
     </article>
     <article class="level full" style="align-items:center;text-align:center">
@@ -274,14 +270,13 @@ dialog#ask{background:var(--cream);width:min(94vw,480px);max-height:92vh;overflo
     </article>
   </div>
 </section>
-<section class="wrap corp-wrap" id="corporate" hidden aria-label="Corporate partnerships">
+<section class="wrap corp-wrap" id="corporate" aria-label="Corporate partnerships">
   <div class="corp-head">
     <div>
       <span class="kicker">Project Resilience Corporate Partnerships</span>
       <h2>Be part of <em class="acc">making history</em></h2>
       <p>A 12-month programme for 500 widowed women in Asaba and Lagos. Each level includes everything below it.</p>
     </div>
-    <button class="btn" type="button" id="corpClose">Close</button>
   </div>
   <div class="corp-grid">
     <article class="corp-card">
@@ -459,15 +454,9 @@ document.querySelectorAll('[data-amountform]').forEach(f=>f.onsubmit=e=>{
   err.textContent='';give(n,f.dataset.amountform);
 });
 $('shut').onclick=()=>$('ask').close();
-const corpSec=$('corporate'),corpBtns=[$('corpHeroBtn'),$('corpLevelsBtn')].filter(Boolean);
-const setCorp=open=>{
-  corpSec.hidden=!open;
-  corpBtns.forEach(b=>b.setAttribute('aria-expanded',String(open)));
-  if(open)corpSec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-};
-corpBtns.forEach(b=>b.onclick=()=>setCorp(corpSec.hidden||true));
-$('corpClose').onclick=()=>setCorp(false);
-if(location.hash==='#corporate')setCorp(true);
+const smoothScrollTo=el=>{if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+$('indHeroBtn').onclick=e=>{e.preventDefault();smoothScrollTo($('levels'))};
+$('corpHeroBtn').onclick=e=>{e.preventDefault();smoothScrollTo($('corporate'))};
 $('askform').onsubmit=e=>{
   e.preventDefault();
   const body=`Hello Project Resilience,\n\nI would like to ${about}.\n\nName: ${$('who').value.trim()}\nPhone or email: ${$('contactno').value.trim()}\nBest time to call: ${$('when').value.trim()||'any time'}`;
