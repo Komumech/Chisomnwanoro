@@ -213,6 +213,31 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
   </div>
 </section>
 
+<div class="journey-video-wrap" style="margin:clamp(24px,3.5vw,48px) auto clamp(16px,2.5vw,32px)">
+  <div class="journey-video" id="jvBox">
+    <video id="jvVideo" playsinline preload="metadata" poster="cover.png" aria-label="Project Resilience story video">
+      <source src="video-about.mp4" type="video/mp4">
+      <source src="WhatsApp Video 2026-12-26 at 10.27.01 PM.mp4" type="video/mp4">
+    </video>
+    <button class="jv-center" id="jvCenter" type="button" aria-label="Play video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.2v11.6L18.2 12 8 6.2Z" fill="#111" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </button>
+    <div class="jv-bar">
+      <button class="jv-btn" id="jvPlay" type="button" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="jvPlayIcon" d="M8 6.2v11.6L18.2 12 8 6.2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </button>
+      <input class="jv-seek" id="jvSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video">
+      <span class="jv-time" id="jvTime">0:00 / 0:00</span>
+      <button class="jv-btn" id="jvMute" type="button" aria-label="Mute">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path id="jvWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <button class="jv-btn" id="jvFull" type="button" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <style>
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
 .grief-story{position:relative;height:clamp(1600px,260svh,2300px);background:var(--cream);--p:0}
@@ -324,30 +349,6 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
 <section class="journey" id="journey">
   <div class="wrap">
     <div class="h"><span class="kicker">What happens after widowhood</span><h2>The journey nobody <em class="acc">prepares her for</em></h2><p>It’s more than just moving on.</p></div>
-  </div>
-  <div class="journey-video-wrap">
-    <div class="journey-video" id="jvBox">
-    <video id="jvVideo" playsinline preload="metadata" poster="cover.png" aria-label="Project Resilience story video">
-      <source src="video-about.mp4" type="video/mp4">
-      <source src="WhatsApp Video 2026-12-26 at 10.27.01 PM.mp4" type="video/mp4">
-    </video>
-    <button class="jv-center" id="jvCenter" type="button" aria-label="Play video">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.2v11.6L18.2 12 8 6.2Z" fill="#111" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    </button>
-    <div class="jv-bar">
-      <button class="jv-btn" id="jvPlay" type="button" aria-label="Play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="jvPlayIcon" d="M8 6.2v11.6L18.2 12 8 6.2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
-      </button>
-      <input class="jv-seek" id="jvSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video">
-      <span class="jv-time" id="jvTime">0:00 / 0:00</span>
-      <button class="jv-btn" id="jvMute" type="button" aria-label="Mute">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path id="jvWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
-      </button>
-      <button class="jv-btn" id="jvFull" type="button" aria-label="Fullscreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-      </button>
-    </div>
-  </div>
   </div>
   <div class="wrap">
     <div class="leaves"><article class="leaf reveal"><span class="num">01</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22Z"/></svg><h3>The weight she carries quietly</h3><p>Grief, loneliness, anxiety and fear can be overwhelming, even when everyone else believes she has moved on.</p><a href="#contact">Reach out to us &#8594;</a></article><article class="leaf reveal"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="9" cy="21" r="4"/><circle cx="39" cy="21" r="4"/><path d="M14 39v-4a10 10 0 0 1 20 0v4M3 37v-2a6 6 0 0 1 9-5M45 37v-2a6 6 0 0 0-9-5"/></svg><h3>Community and psychosocial support</h3><p>She needs a caring community, access to counselling and a support system that helps her heal and cope.</p><a href="volunteer.html">Join the community &#8594;</a></article><article class="leaf reveal"><span class="num">03</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h34M11 41V31M21 41V26M31 41V21M9 21 20 12l7 5L40 6M31 6h9v9"/></svg><h3>Empowerment and economic readiness</h3><p>With skills and opportunity she can regain confidence, generate income and build a brighter future for her family.</p><a href="#contact">Partner with us &#8594;</a></article></div>
