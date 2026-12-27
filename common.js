@@ -1,7 +1,6 @@
 const $=id=>document.getElementById(id);
 const PR=window.PR_SETTINGS||{};
 addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
-const setMenu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
 const menuBtn=$('menu'),navEl=$('nav'),toTopBtn=$('toTop');
 const setMenu=o=>{navEl.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
 menuBtn.onclick=e=>{e.stopPropagation();setMenu(!navEl.classList.contains('open'))};
