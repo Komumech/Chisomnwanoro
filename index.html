@@ -71,15 +71,22 @@ header{position:relative;z-index:50;padding:14px var(--pad) 0}
 .brand span{display:block;line-height:1;color:var(--plum)}
 .brand small{display:block;font-size:.55rem;letter-spacing:.36em;text-transform:uppercase;margin-bottom:3px;font-weight:500}
 .brand strong{font:700 1.3rem/1 var(--serif)}
-.head-right{display:flex;align-items:center;gap:10px}
+.head-right{display:flex;align-items:center;gap:10px;padding-right:54px}
 .head-right .btn{min-height:42px;padding:8px 20px;font-size:.72rem}
-.menu{display:grid;place-content:center;gap:5px;width:44px;height:44px;border:1px solid rgba(43,26,53,.14);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(43,26,53,.24);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.menu:hover{background:var(--blush);border-color:rgba(43,26,53,.24);transform:translateY(-1px)}
+.menu{position:fixed;top:max(14px,env(safe-area-inset-top));right:clamp(12px,2vw,24px);z-index:60;display:grid;place-content:center;gap:5px;width:44px;height:44px;border:1px solid rgba(61,15,84,.2);border-radius:50%;background:rgba(251,246,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--plum);box-shadow:0 8px 22px -10px rgba(43,26,53,.35);cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .2s}
+.menu:hover{background:var(--blush);border-color:rgba(61,15,84,.34);transform:translateY(-1px)}
+.menu.on-dark{background:rgba(29,10,41,.78);border-color:rgba(255,179,32,.48);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.menu.on-dark:hover{background:var(--plum);border-color:var(--gold)}
 .menu i{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s}
 .menu[aria-expanded="true"] i:first-child{transform:translateY(6.5px) rotate(45deg)}
 .menu[aria-expanded="true"] i:nth-child(2){opacity:0}
 .menu[aria-expanded="true"] i:last-child{transform:translateY(-6.5px) rotate(-45deg)}
-nav{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(260px,calc(100vw - 2*var(--pad)));flex-direction:column;gap:2px;padding:8px;background:rgba(251,246,240,.98);border:1px solid rgba(61,15,84,.12);border-radius:14px;box-shadow:0 18px 40px -20px rgba(43,26,53,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav{display:none;position:fixed;right:clamp(12px,2vw,24px);top:calc(max(14px,env(safe-area-inset-top)) + 54px);z-index:60;width:min(260px,calc(100vw - 24px));flex-direction:column;gap:2px;padding:8px;background:rgba(251,246,240,.98);border:1px solid rgba(61,15,84,.12);border-radius:14px;box-shadow:0 18px 40px -20px rgba(43,26,53,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.to-top{position:fixed;right:clamp(12px,2vw,24px);bottom:max(18px,env(safe-area-inset-bottom));z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid rgba(61,15,84,.2);background:rgba(251,246,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--plum);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(43,26,53,.38);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s,background .25s,color .25s,border-color .25s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--plum);color:#fff;transform:translateY(-2px)}
+.to-top.on-dark{background:rgba(29,10,41,.78);border-color:rgba(255,179,32,.48);color:#fff}
+.to-top.on-dark:hover{background:var(--gold);color:#2b0b3b;border-color:var(--gold)}
 nav.open{display:flex}
 nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 14px;border-radius:8px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
 nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
@@ -276,9 +283,9 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 .gs-icon{width:1.18em;height:1.18em;justify-content:center;filter:drop-shadow(0 8px 14px rgba(232,106,12,.22))}
 .gs-icon svg{width:100%;height:100%;display:block}
 @media (max-width:700px){
-  .grief-story{height:240svh}
-  .grief-sticky{padding:28px 18px}
-  .grief-copy{font-size:clamp(1.22rem,5vw,1.72rem);line-height:1.5}
+  .grief-story{height:190svh}
+  .grief-sticky{top:8svh;min-height:76svh;padding:24px 16px}
+  .grief-copy{font-size:clamp(1.45rem,6vw,2rem);line-height:1.44}
 }
 @media (prefers-reduced-motion:no-preference){
   @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
@@ -327,10 +334,8 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 
 <style>
 .journey{position:relative;border-top:1px solid rgba(61,15,84,.08);padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(56px,7vw,92px);overflow:clip}
-.journey .h{text-align:center;margin:0 auto clamp(28px,4vw,44px);max-width:660px}
-.journey .h .kicker{display:block;margin-bottom:10px;color:var(--orange)}
-.journey .h h2{margin:0 0 12px;color:var(--plum)}
-.journey .h p{color:var(--muted);font-size:clamp(.95rem,1.2vw,1.06rem)}
+.journey .h{text-align:center;margin:0 auto clamp(24px,3.5vw,40px);max-width:none}
+.journey .h h2{margin:0;color:var(--plum);font-size:clamp(1.6rem,3.6vw,3rem);white-space:nowrap}
 .pillars-stage{position:relative;--card-w:clamp(280px,30vw,360px)}
 .pillars-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:24px calc(50% - var(--card-w) / 2) 34px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .pillars-track::-webkit-scrollbar{display:none}
@@ -365,6 +370,7 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 .p-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(61,15,84,.22);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .25s}
 .p-dot.is-active{width:28px;background:var(--plum)}
 @media (max-width:700px){
+  .journey .h h2{white-space:normal;font-size:clamp(1.75rem,6.5vw,2.2rem)}
   .pillars-stage{--card-w:min(76vw,310px)}
   .pillar{border-radius:88px 88px 20px 20px;padding:32px 22px 26px}
   .pillar.is-center{transform:scale(1.03)}
@@ -445,8 +451,8 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 .voice-copy .kicker{display:block;margin-bottom:14px;color:var(--gold)}
 .voice-stack{font:700 clamp(2.5rem,5.6vw,4.8rem)/.98 var(--serif);text-transform:uppercase;color:#fff}
 .voice-stack span{display:block}
-.voice-stack span:nth-child(2){padding-left:.38em}
-.voice-stack span:nth-child(3){padding-left:.18em;font:italic 400 clamp(2.4rem,5.2vw,4.4rem)/1.05 var(--script);text-transform:none;color:var(--gold)}
+.voice-stack span:nth-child(2){padding-left:.45em}
+.voice-stack span:nth-child(3){padding-left:.2em;color:var(--gold)}
 .voice-copy p{color:#e5d8e9;margin:24px 0;max-width:46ch;font-size:.96rem;line-height:1.7}
 .voice-meta{display:flex;flex-wrap:wrap;gap:10px}
 .voice-meta span{padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,179,32,.34);font-size:.76rem;font-weight:500;color:#fff}
@@ -473,12 +479,12 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
         <img src="img/briefing-panel.jpg" alt="Panel seated at the Project Resilience press briefing" width="2048" height="1152" loading="lazy">
         <span class="voice-pill">7 photos · Read story &#8599;</span>
       </button>
-      <div class="float"><b>#YourLifeYourVoice</b><span>19 December 2026</span></div>
+      <div class="float"><b>#FromSurvivingToThriving</b><span>19 December 2026</span></div>
     </div>
     <div class="voice-copy reveal">
-      <span class="kicker">Press briefing · 19 Dec 2026</span>
-      <div class="voice-stack" role="heading" aria-level="2"><span>Your life,</span><span>your voice</span><span>your future</span></div>
-      <p>At De-Niftie Suites and Lodge in Delta State, Project Resilience opened a public conversation about widowed mothers with officers, partners and guests in the room.</p>
+      <span class="kicker">Official launch &amp; press briefing · 19 Dec 2026</span>
+      <div class="voice-stack" role="heading" aria-level="2"><span>From</span><span>Surviving</span><span>to Thriving</span></div>
+      <p>At De-Niftie Suites and Lodge in Delta State, Project Resilience officially launched—bringing together dignitaries, partners, media and widowed mothers under one shared commitment.</p>
       <div class="voice-meta">
         <span>De-Niftie Suites &amp; Lodge</span>
         <span>Delta State</span>
@@ -799,7 +805,7 @@ dialog#briefingModal::backdrop{background:rgba(16,6,24,.82);backdrop-filter:blur
   <div class="bm-head">
     <div>
       <span class="kicker">Press briefing · 19 December 2026</span>
-      <h2 id="bmTitle">Your life, your voice, <em class="acc">your future</em></h2>
+      <h2 id="bmTitle">From Surviving <em class="acc">to Thriving</em></h2>
     </div>
     <button class="bm-close" id="bmClose" type="button">Close</button>
   </div>
@@ -830,17 +836,43 @@ dialog#briefingModal::backdrop{background:rgba(16,6,24,.82);backdrop-filter:blur
   </div>
 </dialog>
 <dialog id="box" aria-label="Enlarged image"><button id="close">Close</button><img id="big" src="data:," alt=""></dialog>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">&#8593;</button>
 
 <script>
 const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // menu dropdown (closes on link click, outside click, or Escape)
-const setMenu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
-$('menu').onclick=e=>{e.stopPropagation();setMenu(!$('nav').classList.contains('open'))};
-$('nav').onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
-addEventListener('click',e=>{if(!$('header').contains(e.target))setMenu(false)});
+const menuBtn=$('menu'),navEl=$('nav'),toTopBtn=$('toTop');
+const setMenu=o=>{navEl.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(!navEl.classList.contains('open'))};
+navEl.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+addEventListener('click',e=>{if(!navEl.contains(e.target)&&e.target!==menuBtn)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// adaptive fixed menu + back-to-top button
+const darkZones=[...document.querySelectorAll('.tape,.voice,.posters,.partners,footer')];
+const heroSection=document.querySelector('.hero');
+let uiRaf=0;
+const syncFloatingUI=()=>{
+  uiRaf=0;
+  const heroBottom=heroSection?heroSection.offsetTop+heroSection.offsetHeight:320;
+  if(toTopBtn)toTopBtn.classList.toggle('show',scrollY>Math.max(280,heroBottom-120));
+  const checkBtn=btn=>{
+    if(!btn)return;
+    const r=btn.getBoundingClientRect();
+    const cy=r.top+r.height/2;
+    const overDark=darkZones.some(z=>{const zr=z.getBoundingClientRect();return cy>=zr.top&&cy<=zr.bottom});
+    btn.classList.toggle('on-dark',overDark);
+  };
+  checkBtn(menuBtn);
+  checkBtn(toTopBtn);
+};
+const queueFloatingUI=()=>{if(!uiRaf)uiRaf=requestAnimationFrame(syncFloatingUI)};
+addEventListener('scroll',queueFloatingUI,{passive:true});
+addEventListener('resize',queueFloatingUI,{passive:true});
+if(toTopBtn)toTopBtn.onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
+syncFloatingUI();
 
 // six pillars horizontal slider (center card emphasized + dot-pill indicator)
 const pTrack=$('pillarsTrack'),pDots=[...document.querySelectorAll('#pDots .p-dot')];
