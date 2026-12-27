@@ -422,6 +422,7 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 .c-6x1{grid-column:span 6;grid-row:span 1}
 .c-3x2{grid-column:span 3;grid-row:span 2}
 .c-8x2{grid-column:span 8;grid-row:span 2}
+.c-4x2{grid-column:span 4;grid-row:span 2}
 .c-4x1{grid-column:span 4;grid-row:span 1}
 .c-3x1{grid-column:span 3;grid-row:span 1}
 @media (max-width:960px){
@@ -434,7 +435,8 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}
   .c-6x1,.c-8x2{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}
   .c-4x1,.c-3x1{grid-column:span 1;grid-row:auto;aspect-ratio:16/10}
-  .c-3x2{grid-column:span 1;grid-row:auto;aspect-ratio:3/4}
+  .c-3x2,.c-4x2{grid-column:span 1;grid-row:auto;aspect-ratio:3/4}
+  .c-4x2:last-child{grid-column:1/-1;aspect-ratio:4/3}
   .bento-visits{grid-template-columns:1fr;gap:28px}
   .visit-pair,.visit-single{gap:10px}
   .pic{border-radius:14px}
@@ -449,12 +451,15 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
     <p>Tap any photo to view in full.</p>
   </div>
 
-  <div class="m-chapter"><h3>Widows outreach, <em class="acc">16 December 2026</em></h3><span>04 moments</span></div>
+  <div class="m-chapter"><h3>Widows outreach, <em class="acc">16 December 2026</em></h3><span>07 moments</span></div>
   <div class="bento">
     <button class="pic c-6x1" data-zoom="img/outreach.jpg"><img src="img/outreach.jpg" alt="Two women smiling beside a Project Resilience banner" width="2048" height="1152" loading="lazy"></button>
     <button class="pic c-3x2" data-zoom="img/trio.jpg"><img src="img/trio.jpg" alt="Three volunteers around the campaign banner" width="744" height="992" loading="lazy"></button>
     <div class="pic film c-3x2"><video controls playsinline preload="none" poster="img/video-cover.jpg" src="img/outreach-video.mp4" aria-label="Video from the widows outreach"></video></div>
     <button class="pic c-6x1" data-zoom="img/speaker.jpg"><img src="img/speaker.jpg" alt="A woman in a campaign shirt in front of the banner" width="1280" height="720" loading="lazy"></button>
+    <button class="pic c-4x2" data-zoom="img/outreach-books2.jpg"><img src="img/outreach-books2.jpg" alt="Widowed mothers holding their Six Plus One workbooks during the outreach" loading="lazy"></button>
+    <button class="pic c-4x2" data-zoom="img/outreach-books1.jpg"><img src="img/outreach-books1.jpg" alt="Women writing in their Six Plus One reflection workbooks under the canopy" loading="lazy"></button>
+    <button class="pic c-4x2" data-zoom="img/outreach-session.jpg"><img src="img/outreach-session.jpg" alt="Facilitator speaking with widowed mothers holding workbooks at the outreach" loading="lazy"></button>
   </div>
 
   <div class="m-chapter"><h3>Press briefing, <em class="acc">19 December 2026</em></h3><span>07 moments</span></div>
