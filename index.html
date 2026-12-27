@@ -206,6 +206,31 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
   </div>
 </section>
 
+<style>
+.journey-video-wrap{width:100%;padding:0 clamp(10px,1.5vw,24px);margin:clamp(24px,3.5vw,48px) auto clamp(16px,2.5vw,32px)}
+.journey-video{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#f7f2ec;box-shadow:0 24px 48px -24px rgba(43,26,53,.4);transition:background .3s ease-out}
+.journey-video.is-playing{background:#140b1a}
+.journey-video video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;opacity:.68;transition:opacity .3s ease-out}
+.journey-video:hover video,.journey-video:focus-within video,.journey-video.is-playing video{opacity:1}
+.jv-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s ease-out,opacity .2s ease-out;z-index:2}
+.jv-center:hover{transform:translate(-50%,-50%) scale(1.06)}
+.jv-center:active{transform:translate(-50%,-50%) scale(.96)}
+.jv-center svg{width:38%;height:38%;margin-left:6%}
+.journey-video.is-playing .jv-center{opacity:0;transform:translate(-50%,-50%) scale(.88);pointer-events:none}
+.jv-bar{position:absolute;inset-inline:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;padding:28px 14px 10px;background:linear-gradient(180deg,transparent,rgba(16,8,22,.82));color:#fff;opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.journey-video.has-started:hover .jv-bar,.journey-video.has-started:focus-within .jv-bar,.journey-video.has-started:not(.is-playing) .jv-bar{opacity:1;pointer-events:auto}
+.jv-btn{flex:0 0 44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.jv-btn:hover{background:rgba(255,255,255,.16)}
+.jv-btn svg{width:20px;height:20px;display:block}
+.jv-seek{flex:1;min-width:0;height:44px;margin:0 4px;appearance:none;background:transparent;cursor:pointer}
+.jv-seek::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,#fff var(--prog,0%),rgba(255,255,255,.32) var(--prog,0%))}
+.jv-seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.jv-seek::-moz-range-track{height:5px;border-radius:99px;background:rgba(255,255,255,.32)}
+.jv-seek::-moz-range-progress{height:5px;border-radius:99px;background:#fff}
+.jv-seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.jv-time{font-size:.76rem;font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap;padding:0 4px}
+@media (max-width:560px){.jv-bar{gap:2px;padding:24px 8px 6px}.jv-time{font-size:.7rem}}
+</style>
 <div class="journey-video-wrap" style="margin:clamp(24px,3.5vw,48px) auto clamp(16px,2.5vw,32px)">
   <div class="journey-video" id="jvBox">
     <video id="jvVideo" playsinline preload="metadata" poster="cover.png" aria-label="Project Resilience story video">
@@ -282,7 +307,7 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
         <span class="gs-tok gs-media gs-pair" style="--i:17"><span class="gs-pic"><img src="img/trio.jpg" alt="" loading="lazy"></span><span class="gs-pic"><img src="img/prayer.jpg" alt="" loading="lazy"></span></span>
         <span class="gs-tok" style="--i:18">and</span> <span class="gs-tok" style="--i:19">her</span> <span class="gs-tok" style="--i:20">life</span> <span class="gs-tok" style="--i:21">together.</span>
         <span class="gs-tok" style="--i:22">Grief</span> <span class="gs-tok" style="--i:23">does</span> <span class="gs-tok" style="--i:24">not</span> <span class="gs-tok" style="--i:25">simply</span> <span class="gs-tok" style="--i:26">disappear</span> <span class="gs-tok" style="--i:27">with</span> <span class="gs-tok" style="--i:28">time.</span>
-        <span class="gs-tok gs-media gs-icon" style="--i:29"><svg viewBox="0 0 64 64" fill="none"><defs><radialGradient id="gMoonBg" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#c395e8"/><stop offset="55%" stop-color="#7b2b9a"/><stop offset="100%" stop-color="#3a1050"/></radialGradient><linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="100%" stop-color="#ffb320"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#gMoonBg)"/><ellipse cx="24" cy="18" rx="10" ry="5" transform="rotate(-24 24 18)" fill="#fff" opacity=".28"/><path d="M38.5 16a16 16 0 1 0 9.5 28.8A13.5 13.5 0 0 1 38.5 16Z" fill="url(#gMoon)"/><circle cx="44" cy="21" r="2.6" fill="#fff6d6"/></svg></span>
+        <span class="gs-tok gs-media gs-icon" style="--i:29"><svg viewBox="0 0 64 64" fill="none"><defs><radialGradient id="gSunOrb" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="50%" stop-color="#ff9a3c"/><stop offset="100%" stop-color="#d44d12"/></radialGradient></defs><circle cx="32" cy="32" r="26" fill="url(#gSunOrb)"/><ellipse cx="24" cy="19" rx="10" ry="5" transform="rotate(-24 24 19)" fill="#fff" opacity=".42"/><circle cx="32" cy="32" r="11" fill="#fff7dc" opacity=".92"/></svg></span>
         <span class="gs-tok" style="--i:30">Loneliness,</span> <span class="gs-tok" style="--i:31">anxiety,</span> <span class="gs-tok" style="--i:32">fear</span> <span class="gs-tok" style="--i:33">of</span> <span class="gs-tok" style="--i:34">the</span> <span class="gs-tok" style="--i:35">future</span> <span class="gs-tok" style="--i:36">and</span> <span class="gs-tok" style="--i:37">emotional</span> <span class="gs-tok" style="--i:38">exhaustion</span> <span class="gs-tok" style="--i:39">can</span> <span class="gs-tok" style="--i:40">become</span> <span class="gs-tok" style="--i:41">part</span> <span class="gs-tok" style="--i:42">of</span> <span class="gs-tok" style="--i:43">her</span> <span class="gs-tok" style="--i:44">daily</span> <span class="gs-tok" style="--i:45">reality.</span>
       </p>
       <p class="grief-copy gv-1" aria-hidden="true" style="--n:51">
@@ -301,77 +326,140 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 </section>
 
 <style>
-.journey{position:relative;border-top:1px solid rgba(61,15,84,.08);padding-top:clamp(32px,4vw,52px);padding-bottom:clamp(54px,6vw,82px)}
-.journey .h{text-align:center;margin:0 auto 38px}
-.journey .h h2{margin:0;color:var(--plum)}
-.journey-video-wrap{width:100%;padding:0 clamp(10px,1.5vw,24px);margin:0 auto clamp(36px,5vw,56px)}
-.journey-video{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#f7f2ec;box-shadow:0 24px 48px -24px rgba(43,26,53,.4);transition:background .3s ease-out}
-.journey-video.is-playing{background:#140b1a}
-.journey-video video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;opacity:.68;transition:opacity .3s ease-out}
-.journey-video:hover video,.journey-video:focus-within video,.journey-video.is-playing video{opacity:1}
-.jv-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s ease-out,opacity .2s ease-out;z-index:2}
-.jv-center:hover{transform:translate(-50%,-50%) scale(1.06)}
-.jv-center:active{transform:translate(-50%,-50%) scale(.96)}
-.jv-center svg{width:38%;height:38%;margin-left:6%}
-.journey-video.is-playing .jv-center{opacity:0;transform:translate(-50%,-50%) scale(.88);pointer-events:none}
-.jv-bar{position:absolute;inset-inline:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;padding:28px 14px 10px;background:linear-gradient(180deg,transparent,rgba(16,8,22,.82));color:#fff;opacity:0;pointer-events:none;transition:opacity .2s ease-out}
-.journey-video.has-started:hover .jv-bar,.journey-video.has-started:focus-within .jv-bar,.journey-video.has-started:not(.is-playing) .jv-bar{opacity:1;pointer-events:auto}
-.jv-btn{flex:0 0 44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
-.jv-btn:hover{background:rgba(255,255,255,.16)}
-.jv-btn svg{width:20px;height:20px;display:block}
-.jv-seek{flex:1;min-width:0;height:44px;margin:0 4px;appearance:none;background:transparent;cursor:pointer}
-.jv-seek::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,#fff var(--prog,0%),rgba(255,255,255,.32) var(--prog,0%))}
-.jv-seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.jv-seek::-moz-range-track{height:5px;border-radius:99px;background:rgba(255,255,255,.32)}
-.jv-seek::-moz-range-progress{height:5px;border-radius:99px;background:#fff}
-.jv-seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
-.jv-time{font-size:.76rem;font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap;padding:0 4px}
-.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,30px)}
-.leaf{position:relative;min-width:0;padding:38px 28px 30px;border-radius:120px 120px 18px 18px;background:var(--blush);color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .25s,box-shadow .25s}
-.leaf:hover{transform:translateY(-5px);box-shadow:0 26px 40px -26px rgba(61,15,84,.6)}
-.leaf:nth-child(2){background:#e2d3ec}
-.leaf:nth-child(3){background:var(--plum);color:#fff}
-.leaf .num{font:italic 600 1.2rem/1 var(--serif);color:var(--orange)}
-.leaf:nth-child(3) .num{color:var(--gold)}
-.leaf svg{width:58px;height:58px;padding:13px;border-radius:50%;background:rgba(255,255,255,.72);fill:none;stroke:var(--plum);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.leaf:nth-child(3) svg{background:rgba(255,255,255,.12);stroke:var(--gold)}
-.leaf h3{font-size:1.3rem;color:var(--plum);margin:4px 0 2px}
-.leaf:nth-child(3) h3{color:#fff}
-.leaf p{color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
-.leaf:nth-child(3) p{color:#e5d8e9}
-.leaf a{margin-top:6px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--plum);text-underline-offset:6px;transition:color .2s}
-.leaf a:hover{color:var(--orange)}
-.leaf:nth-child(3) a{color:var(--gold)}
-.leaf:nth-child(3) a:hover{color:#fff}
-@media (max-width:900px){.leaves{grid-template-columns:1fr;max-width:540px;margin:0 auto;gap:18px}.leaf{border-radius:60px 60px 18px 18px;padding:30px 24px 26px}}
-@media (max-width:560px){.jv-bar{gap:2px;padding:24px 8px 6px}.jv-time{font-size:.7rem}}
+.journey{position:relative;border-top:1px solid rgba(61,15,84,.08);padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(56px,7vw,92px);overflow:clip}
+.journey .h{text-align:center;margin:0 auto clamp(28px,4vw,44px);max-width:660px}
+.journey .h .kicker{display:block;margin-bottom:10px;color:var(--orange)}
+.journey .h h2{margin:0 0 12px;color:var(--plum)}
+.journey .h p{color:var(--muted);font-size:clamp(.95rem,1.2vw,1.06rem)}
+.pillars-stage{position:relative;--card-w:clamp(280px,30vw,360px)}
+.pillars-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:24px calc(50% - var(--card-w) / 2) 34px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.pillars-track::-webkit-scrollbar{display:none}
+.pillar{flex:0 0 var(--card-w);scroll-snap-align:center;position:relative;min-width:0;padding:38px 26px 30px;border-radius:120px 120px 22px 22px;background:var(--blush);color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid rgba(61,15,84,.08);transform:scale(.91);opacity:.74;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s ease,box-shadow .38s ease}
+.pillar.is-center{transform:scale(1.05);opacity:1;z-index:2;box-shadow:0 28px 52px -24px rgba(43,26,53,.45)}
+.pillar:nth-child(1){background:var(--plum);color:#fff;border-color:transparent}
+.pillar:nth-child(2){background:linear-gradient(155deg,#ff942e,var(--orange));color:#fff;border-color:transparent}
+.pillar:nth-child(3){background:#fff;border-color:rgba(61,15,84,.12)}
+.pillar:nth-child(4){background:var(--blush)}
+.pillar:nth-child(5){background:#e2d3ec}
+.pillar:nth-child(6){background:var(--plum);color:#fff;border-color:transparent}
+.pillar .num{font:italic 600 1.15rem/1 var(--serif);color:var(--orange)}
+.pillar:nth-child(1) .num,.pillar:nth-child(6) .num{color:var(--gold)}
+.pillar:nth-child(2) .num{color:#fff3d6}
+.pillar svg{width:56px;height:56px;padding:13px;border-radius:50%;background:rgba(255,255,255,.78);fill:none;stroke:var(--plum);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pillar:nth-child(1) svg,.pillar:nth-child(6) svg{background:rgba(255,255,255,.12);stroke:var(--gold)}
+.pillar:nth-child(2) svg{background:rgba(255,255,255,.2);stroke:#fff}
+.pillar h3{font-size:1.32rem;color:var(--plum);margin:4px 0 2px}
+.pillar:nth-child(1) h3,.pillar:nth-child(2) h3,.pillar:nth-child(6) h3{color:#fff}
+.pillar p{color:var(--muted);font-size:.9rem;line-height:1.65;flex:1}
+.pillar:nth-child(1) p,.pillar:nth-child(6) p{color:#e5d8e9}
+.pillar:nth-child(2) p{color:rgba(255,255,255,.92)}
+.pillar a{margin-top:6px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--plum);text-underline-offset:6px;transition:color .2s}
+.pillar a:hover{color:var(--orange)}
+.pillar:nth-child(1) a,.pillar:nth-child(6) a{color:var(--gold)}
+.pillar:nth-child(1) a:hover,.pillar:nth-child(6) a:hover,.pillar:nth-child(2) a:hover{color:#fff}
+.pillar:nth-child(2) a{color:#fff3d6}
+.pillars-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.p-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(61,15,84,.16);background:#fff;color:var(--plum);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(43,26,53,.35);transition:background .2s,color .2s,transform .2s}
+.p-arrow:hover{background:var(--plum);color:#fff;transform:translateY(-1px)}
+.p-dots{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.82);border:1px solid rgba(61,15,84,.1);box-shadow:0 8px 20px -14px rgba(43,26,53,.28)}
+.p-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(61,15,84,.22);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .25s}
+.p-dot.is-active{width:28px;background:var(--plum)}
+@media (max-width:700px){
+  .pillars-stage{--card-w:min(76vw,310px)}
+  .pillar{border-radius:88px 88px 20px 20px;padding:32px 22px 26px}
+  .pillar.is-center{transform:scale(1.03)}
+  .pillars-nav{gap:10px}
+}
 </style>
 <section class="journey" id="journey">
   <div class="wrap">
-    <div class="h"><h2>The journey nobody <em class="acc">prepares her for</em></h2></div>
+    <div class="h">
+      <h2>Six pillars that give her life <em class="acc">back</em></h2>
+    </div>
   </div>
-  <div class="wrap">
-    <div class="leaves"><article class="leaf reveal"><span class="num">01</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22Z"/></svg><h3>The weight she carries quietly</h3><p>Grief, loneliness, anxiety and fear can be overwhelming, even when everyone else believes she has moved on.</p><a href="#contact">Reach out to us &#8594;</a></article><article class="leaf reveal"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="9" cy="21" r="4"/><circle cx="39" cy="21" r="4"/><path d="M14 39v-4a10 10 0 0 1 20 0v4M3 37v-2a6 6 0 0 1 9-5M45 37v-2a6 6 0 0 0-9-5"/></svg><h3>Community and psychosocial support</h3><p>She needs a caring community, access to counselling and a support system that helps her heal and cope.</p><a href="volunteer.html">Join the community &#8594;</a></article><article class="leaf reveal"><span class="num">03</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h34M11 41V31M21 41V26M31 41V21M9 21 20 12l7 5L40 6M31 6h9v9"/></svg><h3>Empowerment and economic readiness</h3><p>With skills and opportunity she can regain confidence, generate income and build a brighter future for her family.</p><a href="#contact">Partner with us &#8594;</a></article></div>
+  <div class="pillars-stage">
+    <div class="pillars-track" id="pillarsTrack" role="region" aria-label="Six pillars carousel">
+      <article class="pillar" data-pillar="0">
+        <span class="num">01</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22Z"/></svg>
+        <h3>Heal Together</h3>
+        <p>Peer cohorts, grief literacy and qualified mental health professionals.</p>
+        <a href="#contact">Reach out to us &#8594;</a>
+      </article>
+      <article class="pillar is-center" data-pillar="1">
+        <span class="num">02</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M29 18.5c0-2-2.2-3.5-5-3.5s-5 1.5-5 3.5 2.2 3.5 5 3.5 5 1.5 5 3.5-2.2 3.5-5 3.5-5-1.5-5-3.5"/></svg>
+        <h3>Master Her Money</h3>
+        <p>Budgeting, bookkeeping and savings, with pathways to formal finance.</p>
+        <a href="sponsor.html">Support this pillar &#8594;</a>
+      </article>
+      <article class="pillar" data-pillar="2">
+        <span class="num">03</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v34M12 41h24M10 15h28M10 15l-5 11h10l-5-11Zm28 0-5 11h10l-5-11Z"/></svg>
+        <h3>Know Her Rights</h3>
+        <p>Inheritance and property rights sessions with legal referrals.</p>
+        <a href="#contact">Learn more &#8594;</a>
+      </article>
+      <article class="pillar" data-pillar="3">
+        <span class="num">04</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h34M11 41V31M21 41V26M31 41V21M9 21 20 12l7 5L40 6M31 6h9v9"/></svg>
+        <h3>Earn Her Way</h3>
+        <p>Vocational training, cooperatives, mentoring and livelihood tools.</p>
+        <a href="#contact">Partner with us &#8594;</a>
+      </article>
+      <article class="pillar" data-pillar="4">
+        <span class="num">05</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="9" cy="21" r="4"/><circle cx="39" cy="21" r="4"/><path d="M14 39v-4a10 10 0 0 1 20 0v4M3 37v-2a6 6 0 0 1 9-5M45 37v-2a6 6 0 0 0-9-5"/></svg>
+        <h3>Find Her People</h3>
+        <p>Peer networks and trained community champions that last.</p>
+        <a href="volunteer.html">Join the community &#8594;</a>
+      </article>
+      <article class="pillar" data-pillar="5">
+        <span class="num">06</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z"/><path d="M19 41V28h10v13"/></svg>
+        <h3>Cover Her Family</h3>
+        <p>Childcare and household support so she can take part.</p>
+        <a href="sponsor.html">Sponsor a mother &#8594;</a>
+      </article>
+    </div>
+    <div class="pillars-nav">
+      <button class="p-arrow" id="pPrev" type="button" aria-label="Previous pillar">&#8592;</button>
+      <div class="p-dots" id="pDots" role="tablist" aria-label="Choose a pillar">
+        <button class="p-dot" type="button" role="tab" aria-label="Heal Together"></button>
+        <button class="p-dot is-active" type="button" role="tab" aria-label="Master Her Money"></button>
+        <button class="p-dot" type="button" role="tab" aria-label="Know Her Rights"></button>
+        <button class="p-dot" type="button" role="tab" aria-label="Earn Her Way"></button>
+        <button class="p-dot" type="button" role="tab" aria-label="Find Her People"></button>
+        <button class="p-dot" type="button" role="tab" aria-label="Cover Her Family"></button>
+      </div>
+      <button class="p-arrow" id="pNext" type="button" aria-label="Next pillar">&#8594;</button>
+    </div>
   </div>
 </section>
 
 <style>
-.voice{position:relative;background:var(--cream);overflow:hidden;padding:clamp(96px,11vw,140px) 0 clamp(80px,10vw,130px)}
-.voice .water{color:rgba(107,29,140,.045);top:44px;left:50%;transform:translateX(-50%);font-size:clamp(4.5rem,17vw,15rem)}
+.voice{position:relative;background:#3D0F54;color:#f5eef7;overflow:hidden;padding:clamp(96px,11vw,140px) 0 clamp(80px,10vw,130px)}
+.voice .water{color:rgba(255,255,255,.05);top:44px;left:50%;transform:translateX(-50%);font-size:clamp(4.5rem,17vw,15rem)}
 .voice .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
 .voice-copy{text-align:left}
-.voice-copy .kicker{display:block;margin-bottom:14px}
-.voice-stack{font:700 clamp(2.5rem,5.6vw,4.8rem)/.98 var(--serif);text-transform:uppercase;color:var(--plum)}
+.voice-copy .kicker{display:block;margin-bottom:14px;color:var(--gold)}
+.voice-stack{font:700 clamp(2.5rem,5.6vw,4.8rem)/.98 var(--serif);text-transform:uppercase;color:#fff}
 .voice-stack span{display:block}
 .voice-stack span:nth-child(2){padding-left:.38em}
-.voice-stack span:nth-child(3){padding-left:.18em;font:italic 400 clamp(2.4rem,5.2vw,4.4rem)/1.05 var(--script);text-transform:none;color:var(--orange)}
-.voice-copy p{color:var(--muted);margin:24px 0;max-width:46ch;font-size:.96rem;line-height:1.7}
+.voice-stack span:nth-child(3){padding-left:.18em;font:italic 400 clamp(2.4rem,5.2vw,4.4rem)/1.05 var(--script);text-transform:none;color:var(--gold)}
+.voice-copy p{color:#e5d8e9;margin:24px 0;max-width:46ch;font-size:.96rem;line-height:1.7}
 .voice-meta{display:flex;flex-wrap:wrap;gap:10px}
-.voice-meta span{padding:7px 15px;border-radius:99px;background:#fff;border:1px solid rgba(61,15,84,.12);font-size:.76rem;font-weight:500;color:var(--plum);box-shadow:0 8px 20px -14px rgba(43,26,53,.35)}
+.voice-meta span{padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,179,32,.34);font-size:.76rem;font-weight:500;color:#fff}
+.voice-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.voice-actions .btn.solid{background:linear-gradient(100deg,#ffd15c,var(--gold));color:#2b0b3b;box-shadow:0 12px 26px -14px rgba(255,179,32,.85)}
+.voice-actions .btn.solid:hover{background:#fff;color:var(--plum)}
 .voice-seat{position:relative;justify-self:center;width:min(100%,460px)}
-.voice-media{display:block;width:100%;border:0;padding:0;background:#1d0a29;border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:4/4.4;cursor:zoom-in;box-shadow:0 28px 56px -26px rgba(29,10,41,.48)}
+.voice-seat::before{content:"";position:absolute;inset:12px -12px -10px 12px;border-radius:220px 220px 22px 22px;background:rgba(255,179,32,.14);border:1px solid rgba(255,179,32,.35);pointer-events:none;z-index:0}
+.voice-media{position:relative;z-index:1;display:block;width:100%;border:1px solid rgba(255,255,255,.22);padding:0;background:#1d0a29;border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:4/4.4;cursor:pointer;box-shadow:0 28px 56px -22px rgba(10,3,16,.7)}
 .voice-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .55s ease-out}
 .voice-media:hover img{transform:scale(1.04)}
+.voice-pill{position:absolute;right:14px;bottom:14px;z-index:2;padding:7px 14px;border-radius:99px;background:rgba(20,10,28,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,179,32,.45);color:#fff;font:500 .72rem/1.2 var(--sans);letter-spacing:.04em}
+.voice-seat .float{z-index:2}
 @media (max-width:860px){
   .voice .wrap{grid-template-columns:1fr;gap:34px}
   .voice-seat{max-width:420px}
@@ -381,8 +469,9 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
   <div class="water" aria-hidden="true">BRIEFING</div>
   <div class="wrap">
     <div class="voice-seat reveal">
-      <button class="voice-media" type="button" data-zoom="img/briefing-panel.jpg" aria-label="Enlarge press briefing photo">
+      <button class="voice-media" type="button" data-open-briefing aria-label="Open press briefing photos and launch story">
         <img src="img/briefing-panel.jpg" alt="Panel seated at the Project Resilience press briefing" width="2048" height="1152" loading="lazy">
+        <span class="voice-pill">7 photos · Read story &#8599;</span>
       </button>
       <div class="float"><b>#YourLifeYourVoice</b><span>19 December 2026</span></div>
     </div>
@@ -393,6 +482,9 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
       <div class="voice-meta">
         <span>De-Niftie Suites &amp; Lodge</span>
         <span>Delta State</span>
+      </div>
+      <div class="voice-actions">
+        <button class="btn solid" type="button" data-open-briefing>View briefing photos &amp; story (7) &#8594;</button>
       </div>
     </div>
   </div>
@@ -462,17 +554,6 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
     <button class="pic c-4x2" data-zoom="img/outreach-session.jpg"><img src="img/outreach-session.jpg" alt="Facilitator speaking with widowed mothers holding workbooks at the outreach" loading="lazy"></button>
   </div>
 
-  <div class="m-chapter"><h3>Press briefing, <em class="acc">19 December 2026</em></h3><span>07 moments</span></div>
-  <div class="bento">
-    <button class="pic c-8x2" data-zoom="img/briefing-panel.jpg"><img src="img/briefing-panel.jpg" alt="Panel seated in front of the campaign banner" width="2048" height="1152" loading="lazy"></button>
-    <button class="pic c-4x1" data-zoom="img/women6.jpg"><img src="img/women6.jpg" alt="Six women standing together" width="1280" height="720" loading="lazy"></button>
-    <button class="pic c-4x1" data-zoom="img/team6.jpg"><img src="img/team6.jpg" alt="Six people in front of the banner" width="1280" height="720" loading="lazy"></button>
-    <button class="pic c-3x1" data-zoom="img/three.jpg"><img src="img/three.jpg" alt="Three women smiling in front of the banner" width="1280" height="720" loading="lazy"></button>
-    <button class="pic c-3x1" data-zoom="img/prayer.jpg"><img src="img/prayer.jpg" alt="Guests standing with heads bowed" width="2048" height="1152" loading="lazy"></button>
-    <button class="pic c-3x1" data-zoom="img/handshake.jpg"><img src="img/handshake.jpg" alt="An officer and a woman shaking hands" width="2048" height="1152" loading="lazy"></button>
-    <button class="pic c-3x1" data-zoom="img/officers.jpg"><img src="img/officers.jpg" alt="Two officers with a woman in a red suit" width="2048" height="1152" loading="lazy"></button>
-  </div>
-
   <div class="bento-visits">
     <div class="visit-group">
       <div class="m-chapter"><h3>Signing <em class="acc">MOU</em></h3><span>02 moments</span></div>
@@ -524,8 +605,10 @@ nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:
 .vol p{color:var(--muted);margin:26px 0;max-width:46ch}
 .req{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:26px 0 32px}
 .req li{display:flex;gap:10px;align-items:center;font-size:.92rem}
-.req li::before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.75rem}
+.req li::before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffd15c,var(--gold));color:#2b0b3b;font-weight:700;display:grid;place-items:center;font-size:.75rem}
 .vol .row{display:flex;flex-wrap:wrap;gap:12px}
+.vol .btn.solid{background:linear-gradient(100deg,#ffd15c,var(--gold));color:#2b0b3b;box-shadow:0 12px 26px -14px rgba(255,179,32,.85)}
+.vol .btn.solid:hover{background:var(--plum);color:#fff}
 .seat{position:relative;justify-self:center;width:min(100%,400px)}
 .seat img{width:100%;border-radius:200px 200px 0 0;aspect-ratio:4/5;object-fit:cover;object-position:45% 50%}
 .float{position:absolute;left:-28px;bottom:34px;background:#fff;box-shadow:0 22px 40px -18px rgba(29,10,41,.5);padding:16px 22px;border-radius:14px;line-height:1.4}
@@ -684,6 +767,26 @@ dialog button{display:block;margin:0 0 10px auto;background:#fff;border:0;border
     .partner-roster{--parallax-from:-34px;--parallax-to:34px}
   }
 }
+dialog#briefingModal{width:min(94vw,980px);max-height:90vh;background:var(--cream);color:var(--ink);border-radius:24px;overflow:auto;box-shadow:0 32px 72px -24px rgba(10,3,16,.8)}
+dialog#briefingModal::backdrop{background:rgba(16,6,24,.82);backdrop-filter:blur(6px)}
+.bm-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,3vw,32px);background:rgba(251,246,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,15,84,.12)}
+.bm-head h2{font-size:clamp(1.2rem,2.4vw,1.65rem);margin:2px 0 0}
+.bm-head .kicker{display:block;font-size:.66rem}
+.bm-close{margin:0;flex:0 0 auto;background:var(--plum);color:#fff;padding:10px 20px;border-radius:99px;font:500 .78rem var(--sans)}
+.bm-close:hover{background:var(--purple)}
+.bm-body{padding:clamp(20px,3vw,34px)}
+.bm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(24px,3.5vw,36px)}
+.bm-pic{border:0;padding:0;margin:0;border-radius:14px;overflow:hidden;background:var(--blush);aspect-ratio:16/10;cursor:zoom-in}
+.bm-pic:first-child{grid-column:1/-1;aspect-ratio:16/8.2}
+.bm-pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;transition:transform .45s ease-out}
+.bm-pic:hover img{transform:scale(1.03)}
+.bm-story{max-width:68ch;margin:0 auto;display:grid;gap:14px;font-size:.96rem;line-height:1.75;color:var(--ink)}
+.bm-story h3{font-size:clamp(1.25rem,2.2vw,1.6rem);color:var(--plum);line-height:1.25}
+.bm-quote{margin:4px 0;padding:14px 18px;border-left:3px solid var(--orange);background:#fff;border-radius:0 14px 14px 0;font:italic 500 1.02rem/1.55 var(--serif);color:var(--plum)}
+.bm-sign{padding-top:12px;border-top:1px solid rgba(61,15,84,.12)}
+.bm-sign strong{display:block;color:var(--plum);font:700 1.05rem/1.4 var(--serif);letter-spacing:.02em}
+.bm-tags{font-size:.78rem;color:var(--purple);font-weight:500;line-height:1.6}
+@media (max-width:640px){.bm-grid{grid-template-columns:1fr 1fr}.bm-pic:first-child{aspect-ratio:16/9}}
 </style>
 <footer>
   <div class="wrap">
@@ -692,6 +795,40 @@ dialog button{display:block;margin:0 0 10px auto;background:#fff;border:0;border
     <div class="fine"><span>&copy; 2026 Project Resilience</span><a href="#top">Back to top &#8593;</a></div>
   </div>
 </footer>
+<dialog id="briefingModal" aria-labelledby="bmTitle">
+  <div class="bm-head">
+    <div>
+      <span class="kicker">Press briefing · 19 December 2026</span>
+      <h2 id="bmTitle">Your life, your voice, <em class="acc">your future</em></h2>
+    </div>
+    <button class="bm-close" id="bmClose" type="button">Close</button>
+  </div>
+  <div class="bm-body">
+    <div class="bm-grid">
+      <button class="bm-pic" type="button" data-zoom="img/briefing-panel.jpg"><img src="img/briefing-panel.jpg" alt="Panel seated in front of the campaign banner" width="2048" height="1152" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/women6.jpg"><img src="img/women6.jpg" alt="Six women standing together" width="1280" height="720" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/team6.jpg"><img src="img/team6.jpg" alt="Six people in front of the banner" width="1280" height="720" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/three.jpg"><img src="img/three.jpg" alt="Three women smiling in front of the banner" width="1280" height="720" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/prayer.jpg"><img src="img/prayer.jpg" alt="Guests standing with heads bowed" width="2048" height="1152" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/handshake.jpg"><img src="img/handshake.jpg" alt="An officer and a woman shaking hands" width="2048" height="1152" loading="lazy"></button>
+      <button class="bm-pic" type="button" data-zoom="img/officers.jpg"><img src="img/officers.jpg" alt="Two officers with a woman in a red suit" width="2048" height="1152" loading="lazy"></button>
+    </div>
+    <article class="bm-story">
+      <h3>A new chapter has begun. Project Resilience is officially launched!</h3>
+      <p>Today marks a significant milestone in our commitment to transforming the lives of widowed mothers.</p>
+      <p>The official launch of Project Resilience and its press briefing brought together distinguished dignitaries, government officials and representatives of parastatals, broadcasting stations, journalists, widow groups, widowed women and other esteemed individuals united by a shared commitment to social impact.</p>
+      <blockquote class="bm-quote">Under the theme, “From Surviving to Thriving: Reclaiming Your Life, Your Voice, Your Future,” we are advancing a vision that goes beyond awareness to meaningful psychosocial support, economic empowerment and sustainable opportunities for widowed mothers.</blockquote>
+      <p>With an ambitious target of 500 widowed mothers across Lagos and Delta States over 12 months, this launch represents more than the beginning of a project. It marks the advancement of a movement built on collaboration, dignity, inclusion and measurable impact.</p>
+      <p>We sincerely appreciate every dignitary, partner, stakeholder, media organisation and advocate who honoured this important occasion and believes in the vision.</p>
+      <p>The conversation has begun. The commitment is stronger. The journey to transformation is underway.</p>
+      <div class="bm-sign">
+        <strong>SHE SURVIVED. NOW LET’S HELP HER THRIVE.</strong>
+        <p>PROJECT RESILIENCE — Support. Empower. Transform.</p>
+        <p class="bm-tags">#ProjectResilience #BackHerComeback #OfficialLaunch #WidowEmpowerment #SocialImpact #FromSurvivingToThriving</p>
+      </div>
+    </article>
+  </div>
+</dialog>
 <dialog id="box" aria-label="Enlarged image"><button id="close">Close</button><img id="big" src="data:," alt=""></dialog>
 
 <script>
@@ -704,6 +841,40 @@ $('menu').onclick=e=>{e.stopPropagation();setMenu(!$('nav').classList.contains('
 $('nav').onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
 addEventListener('click',e=>{if(!$('header').contains(e.target))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// six pillars horizontal slider (center card emphasized + dot-pill indicator)
+const pTrack=$('pillarsTrack'),pDots=[...document.querySelectorAll('#pDots .p-dot')];
+if(pTrack){
+  const pCards=[...pTrack.querySelectorAll('.pillar')];
+  let pIdx=1,pRaf=0;
+  const setActivePillar=i=>{
+    pIdx=i;
+    pCards.forEach((c,k)=>c.classList.toggle('is-center',k===i));
+    pDots.forEach((d,k)=>{d.classList.toggle('is-active',k===i);d.setAttribute('aria-selected',String(k===i))});
+  };
+  const goPillar=(i,instant)=>{
+    const idx=(i+pCards.length)%pCards.length;
+    const card=pCards[idx];
+    const target=card.offsetLeft-(pTrack.clientWidth-card.offsetWidth)/2;
+    pTrack.scrollTo({left:target,behavior:instant||calm?'auto':'smooth'});
+    setActivePillar(idx);
+  };
+  const syncCenter=()=>{
+    pRaf=0;
+    const mid=pTrack.scrollLeft+pTrack.clientWidth/2;
+    let best=0,bestDist=Infinity;
+    pCards.forEach((c,k)=>{
+      const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);
+      if(d<bestDist){bestDist=d;best=k}
+    });
+    setActivePillar(best);
+  };
+  pTrack.addEventListener('scroll',()=>{if(!pRaf)pRaf=requestAnimationFrame(syncCenter)},{passive:true});
+  $('pPrev').onclick=()=>goPillar(pIdx-1);
+  $('pNext').onclick=()=>goPillar(pIdx+1);
+  pDots.forEach((d,k)=>{d.onclick=()=>goPillar(k)});
+  goPillar(1,true);
+}
 
 // custom journey video player
 const jvBox=$('jvBox'),jv=$('jvVideo'),jvPlay=$('jvPlay'),jvCenter=$('jvCenter'),jvPlayIcon=$('jvPlayIcon'),jvSeek=$('jvSeek'),jvTime=$('jvTime'),jvMute=$('jvMute'),jvWave=$('jvWave'),jvFull=$('jvFull');
@@ -773,7 +944,13 @@ if(griefStory&&!calm&&!CSS.supports('(animation-timeline: scroll()) and (animati
   updateGrief();
 }
 
-// lightbox
+// press briefing popup + lightbox
+const briefingModal=$('briefingModal'),bmClose=$('bmClose');
+if(briefingModal){
+  document.querySelectorAll('[data-open-briefing]').forEach(b=>b.onclick=()=>briefingModal.showModal());
+  bmClose.onclick=()=>briefingModal.close();
+  briefingModal.onclick=e=>{if(e.target===briefingModal)briefingModal.close()};
+}
 const box=$('box');
 document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{$('big').src=b.dataset.zoom;$('big').alt=b.querySelector('img').alt;box.showModal()});
 $('close').onclick=()=>box.close();
@@ -782,7 +959,7 @@ box.onclick=e=>{if(e.target===box)box.close()};
 // scroll reveal (compositor-only, zero-lag)
 const revealTargets=[
   '.about .holder',
-  '.journey .h','.journey-video','.leaf',
+  '.journey .h','.pillars-stage',
   '.voice-seat','.voice-copy',
   '.moments .m-head','.moments .m-chapter','.moments .pic',
   '.posters .head','.posters .rail button',
