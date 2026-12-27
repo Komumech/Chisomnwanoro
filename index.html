@@ -81,8 +81,10 @@ header{position:relative;z-index:50;padding:14px var(--pad) 0}
 .menu[aria-expanded="true"] i:last-child{transform:translateY(-6.5px) rotate(-45deg)}
 nav{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(260px,calc(100vw - 2*var(--pad)));flex-direction:column;gap:2px;padding:8px;background:rgba(251,246,240,.98);border:1px solid rgba(61,15,84,.12);border-radius:14px;box-shadow:0 18px 40px -20px rgba(43,26,53,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 nav.open{display:flex}
-nav a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 14px;border-radius:8px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
 nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
+nav a[aria-current="page"]{background:var(--blush);color:var(--plum);font-weight:600}
+nav a[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
 @media (max-width:560px){.head-right .btn{min-height:38px;padding:6px 14px;font-size:.64rem}.brand img{width:38px;height:40px}.brand strong{font-size:1.12rem}}
 </style>
 <header id="header">
@@ -93,7 +95,7 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
       <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     </div>
     <nav id="nav" aria-label="Main">
-      <a href="#about">About</a><a href="#journey">Our focus</a><a href="#moments">Moments</a><a href="volunteer.html">Volunteer</a><a href="sponsor.html">Sponsor</a><a href="#partners">Partners</a>
+      <a href="#top" aria-current="page">Home</a><a href="#about">About</a><a href="#journey">Our focus</a><a href="#moments">Moments</a><a href="volunteer.html">Volunteer</a><a href="sponsor.html">Sponsor</a><a href="#partners">Partners</a>
     </nav>
   </div>
 </header>
@@ -354,31 +356,39 @@ nav a:hover{background:rgba(61,15,84,.08);color:var(--plum)}
 </section>
 
 <style>
-.voice{padding:clamp(36px,5vw,64px) 0 clamp(24px,4vw,48px)}
-.voice-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(20px,3.2vw,40px);border-radius:clamp(18px,2.4vw,28px);background:var(--blush);border:1px solid rgba(61,15,84,.08)}
-.voice-media{position:relative;border:0;padding:0;background:#1d0a29;border-radius:clamp(12px,1.6vw,18px);overflow:hidden;aspect-ratio:16/9;cursor:zoom-in;box-shadow:0 20px 44px -24px rgba(43,26,53,.45)}
-.voice-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
-.voice-media:hover img{transform:scale(1.03)}
+.voice{position:relative;background:var(--cream);overflow:hidden;padding:clamp(96px,11vw,140px) 0 clamp(80px,10vw,130px)}
+.voice .water{color:rgba(107,29,140,.045);top:44px;left:50%;transform:translateX(-50%);font-size:clamp(4.5rem,17vw,15rem)}
+.voice .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
 .voice-copy{text-align:left}
-.voice-copy .kicker{display:block;margin-bottom:10px}
-.voice-copy h2{font-size:clamp(1.85rem,3.4vw,2.8rem);font-weight:600;line-height:1.08}
-.voice-copy .s{font:italic 400 clamp(1.8rem,3.6vw,2.75rem)/1.15 var(--script);color:var(--orange);margin:4px 0 14px}
-.voice-copy p:last-of-type{color:var(--muted);font-size:.96rem;line-height:1.7;max-width:46ch}
-.voice-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.voice-meta span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(61,15,84,.1);font-size:.72rem;font-weight:500;color:var(--plum)}
+.voice-copy .kicker{display:block;margin-bottom:14px}
+.voice-stack{font:700 clamp(2.5rem,5.6vw,4.8rem)/.98 var(--serif);text-transform:uppercase;color:var(--plum)}
+.voice-stack span{display:block}
+.voice-stack span:nth-child(2){padding-left:.38em}
+.voice-stack span:nth-child(3){padding-left:.18em;font:italic 400 clamp(2.4rem,5.2vw,4.4rem)/1.05 var(--script);text-transform:none;color:var(--orange)}
+.voice-copy p{color:var(--muted);margin:24px 0;max-width:46ch;font-size:.96rem;line-height:1.7}
+.voice-meta{display:flex;flex-wrap:wrap;gap:10px}
+.voice-meta span{padding:7px 15px;border-radius:99px;background:#fff;border:1px solid rgba(61,15,84,.12);font-size:.76rem;font-weight:500;color:var(--plum);box-shadow:0 8px 20px -14px rgba(43,26,53,.35)}
+.voice-seat{position:relative;justify-self:center;width:min(100%,460px)}
+.voice-media{display:block;width:100%;border:0;padding:0;background:#1d0a29;border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:4/4.4;cursor:zoom-in;box-shadow:0 28px 56px -26px rgba(29,10,41,.48)}
+.voice-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .55s ease-out}
+.voice-media:hover img{transform:scale(1.04)}
 @media (max-width:860px){
-  .voice-card{grid-template-columns:1fr;gap:22px;padding:18px}
+  .voice .wrap{grid-template-columns:1fr;gap:34px}
+  .voice-seat{max-width:420px}
 }
 </style>
-<section class="wrap voice" aria-label="Press briefing">
-  <div class="voice-card reveal">
-    <button class="voice-media" type="button" data-zoom="img/briefing-panel.jpg" aria-label="Enlarge press briefing photo">
-      <img src="img/briefing-panel.jpg" alt="Panel seated at the Project Resilience press briefing" width="2048" height="1152" loading="lazy">
-    </button>
-    <div class="voice-copy">
+<section class="voice" aria-label="Press briefing">
+  <div class="water" aria-hidden="true">BRIEFING</div>
+  <div class="wrap">
+    <div class="voice-seat reveal">
+      <button class="voice-media" type="button" data-zoom="img/briefing-panel.jpg" aria-label="Enlarge press briefing photo">
+        <img src="img/briefing-panel.jpg" alt="Panel seated at the Project Resilience press briefing" width="2048" height="1152" loading="lazy">
+      </button>
+      <div class="float"><b>#YourLifeYourVoice</b><span>19 December 2026</span></div>
+    </div>
+    <div class="voice-copy reveal">
       <span class="kicker">Press briefing · 19 Dec 2026</span>
-      <h2>Your life, your voice</h2>
-      <p class="s">your future</p>
+      <div class="voice-stack" role="heading" aria-level="2"><span>Your life,</span><span>your voice</span><span>your future</span></div>
       <p>At De-Niftie Suites and Lodge in Delta State, Project Resilience opened a public conversation about widowed mothers with officers, partners and guests in the room.</p>
       <div class="voice-meta">
         <span>De-Niftie Suites &amp; Lodge</span>
@@ -768,7 +778,7 @@ box.onclick=e=>{if(e.target===box)box.close()};
 const revealTargets=[
   '.about .holder',
   '.journey .h','.journey-video','.leaf',
-  '.voice-card',
+  '.voice-seat','.voice-copy',
   '.moments .m-head','.moments .m-chapter','.moments .pic',
   '.posters .head','.posters .rail button',
   '.vol .stack','.vol .req','.vol .seat',

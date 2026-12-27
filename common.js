@@ -2,7 +2,9 @@ const $=id=>document.getElementById(id);
 const PR=window.PR_SETTINGS||{};
 addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
 const setMenu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
-$('menu').onclick=()=>setMenu(!$('nav').classList.contains('open'));
+$('menu').onclick=e=>{e.stopPropagation();setMenu(!$('nav').classList.contains('open'))};
+$('nav').onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+addEventListener('click',e=>{if(!$('header').contains(e.target))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 // address of this page once it is really online ('' while previewing)
