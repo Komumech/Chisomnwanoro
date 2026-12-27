@@ -8,18 +8,12 @@ menuBtn.onclick=e=>{e.stopPropagation();setMenu(!navEl.classList.contains('open'
 navEl.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
 addEventListener('click',e=>{if(!navEl.contains(e.target)&&e.target!==menuBtn)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-const darkZones=[...document.querySelectorAll('.level.full,.way:nth-child(3),footer')];
 const heroSec=document.querySelector('.vol');
 let uiRaf=0;
 const syncUI=()=>{
   uiRaf=0;
   const heroEnd=heroSec?heroSec.offsetTop+heroSec.offsetHeight:320;
   if(toTopBtn)toTopBtn.classList.toggle('show',scrollY>Math.max(260,heroEnd-120));
-  [menuBtn,toTopBtn].forEach(btn=>{
-    if(!btn)return;
-    const r=btn.getBoundingClientRect(),cy=r.top+r.height/2;
-    btn.classList.toggle('on-dark',darkZones.some(z=>{const zr=z.getBoundingClientRect();return cy>=zr.top&&cy<=zr.bottom}));
-  });
 };
 const queueUI=()=>{if(!uiRaf)uiRaf=requestAnimationFrame(syncUI)};
 addEventListener('scroll',queueUI,{passive:true});
