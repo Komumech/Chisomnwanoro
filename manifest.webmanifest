@@ -1,0 +1,23 @@
+{
+  "name": "Project Resilience",
+  "short_name": "Project Resilience",
+  "description": "A brighter future for widowed mothers in Nigeria. Support, empower, transform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf6f0",
+  "theme_color": "#3d0f54",
+  "icons": [
+    {
+      "src": "/favicon.jpeg",
+      "sizes": "846x1184",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/mark.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
