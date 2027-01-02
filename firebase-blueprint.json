@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "HallOfFameEntry": {
+      "title": "HallOfFameEntry",
+      "description": "Public donor recognition card created with explicit donor consent after contributing to Project Resilience. Contains no private PII such as email addresses, phone numbers, or payment credentials.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Public name or organization name chosen by the donor."
+        },
+        "roleOrLocation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional city, state, or short descriptor (e.g. Lagos, Nigeria)."
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "Supporter",
+            "Pass the Page",
+            "Sponsor One Woman",
+            "Rally 100 Sponsor",
+            "Stay-Power Club",
+            "Game Changer",
+            "Corporate Partner"
+          ],
+          "description": "Giving tier badge matching Project Resilience sponsor levels."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Optional short note of encouragement or dedication."
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "maxLength": 80000,
+          "pattern": "^$|^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$",
+          "description": "Optional center-cropped 320x320 compressed JPEG/WebP portrait data URL (EXIF stripped client-side) or empty string for initials monogram."
+        },
+        "consentGiven": {
+          "type": "boolean",
+          "enum": [true],
+          "description": "Explicit affirmative consent to publicly display the name, tier, message, and photo on the Hall of Fame."
+        },
+        "consentTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recording when consent was granted."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["paystack", "direct", "bank_transfer"],
+          "description": "How the donor arrived at the Hall of Fame form."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        }
+      },
+      "required": [
+        "displayName",
+        "roleOrLocation",
+        "tier",
+        "message",
+        "photoDataUrl",
+        "consentGiven",
+        "consentTimestamp",
+        "source",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/hallOfFame/{entryId}": {
+      "schema": { "$ref": "#/entities/HallOfFameEntry" },
+      "description": "Public wall of consenting Project Resilience donors and sponsors. Publicly readable only when consentGiven is true; immutable after creation; deletable only by verified project admin."
+    }
+  }
+}

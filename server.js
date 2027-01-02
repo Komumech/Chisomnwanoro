@@ -28,6 +28,12 @@ const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/vercel.json',
+  '/firebase-blueprint.json',
+  '/firestore.rules',
+  '/draft_firestore.rules',
+  '/firestore.rules.test.ts',
+  '/security_spec.md',
+  '/eslint.config.js',
 ]);
 
 function getBaseUrl(req) {
@@ -96,6 +102,7 @@ app.get('/manifest.webmanifest', (req, res) => {
 const HTML_ROUTES = [
   [['/', '/index.html'], 'index.html', '/'],
   [['/about', '/about.html'], 'about.html', '/about.html'],
+  [['/hall-of-fame', '/hall-of-fame.html'], 'hall-of-fame.html', '/hall-of-fame.html'],
   [['/volunteer', '/volunteer.html'], 'volunteer.html', '/volunteer.html'],
   [['/sponsor', '/sponsor.html'], 'sponsor.html', '/sponsor.html'],
 ];

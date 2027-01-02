@@ -46,8 +46,13 @@ const STATIC_EXTS = new Set([
 const SEO_HTML_PAGES = new Map([
   ['index.html', '/'],
   ['about.html', '/about.html'],
+  ['hall-of-fame.html', '/hall-of-fame.html'],
   ['volunteer.html', '/volunteer.html'],
   ['sponsor.html', '/sponsor.html'],
+]);
+
+const ALLOWED_EXTRA_FILES = new Set([
+  'firebase-applet-config.json',
 ]);
 
 function resolveBuildOrigin() {
@@ -90,7 +95,7 @@ for (const entry of fs.readdirSync(__dirname, { withFileTypes: true })) {
   if (entry.isDirectory() || entry.name.startsWith('.')) continue;
   if (EXCLUDED_FILES.has(entry.name)) continue;
   const ext = path.extname(entry.name).toLowerCase();
-  if (!STATIC_EXTS.has(ext)) continue;
+  if (!STATIC_EXTS.has(ext) && !ALLOWED_EXTRA_FILES.has(entry.name)) continue;
 
   const srcPath = path.join(__dirname, entry.name);
   const destPath = path.join(distDir, entry.name);

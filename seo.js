@@ -302,6 +302,7 @@ export function buildSitemapXml(baseUrl, allImages) {
   const pages = [
     { loc: '/', priority: '1.0', changefreq: 'weekly', images: homeImages },
     { loc: '/about.html', priority: '0.8', changefreq: 'monthly', images: aboutImages },
+    { loc: '/hall-of-fame.html', priority: '0.9', changefreq: 'weekly', images: allImages.filter((img) => img.path === 'favicon.jpeg') },
     { loc: '/volunteer.html', priority: '0.9', changefreq: 'weekly', images: volunteerImages },
     { loc: '/sponsor.html', priority: '0.9', changefreq: 'weekly', images: sponsorImages },
   ];
